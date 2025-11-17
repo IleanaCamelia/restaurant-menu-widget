@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MenuFlow – Image Prep (no install)</title>
+<style>
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#0b0b0b;color:#eee;margin:0}
+  .wrap{max-width:900px;margin:2rem auto;padding:1rem}
+  h1{font-size:1.4rem;margin:.5rem 0 1rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+  .card{background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:1rem}
+  .card h3{margin:.2rem 0 .6rem 0;font-size:1rem}
+  .hint{opacity:.8;font-size:.9rem;margin:.25rem 0 .75rem}
+  .btn{display:inline-block;background:#222;border:1px solid #3a3a3a;border-radius:10px;padding:.5rem .8rem;color:#eee;cursor:pointer}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+  input[type=file]{display:none}
+  .thumb{width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid #333;margin:.5rem 0}
+  .ok{color:#9cff9c;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MenuFlow – Image Prep (Food)</h1>
+  <p class="hint">1) Alege o poză pentru fiecare slot → 2) Download → 3) Urcă în <code>public/images/food/</code> cu același nume de fișier.</p>
+
+  <div class="grid" id="slots"></div>
+</div>
+
+<script>
+/**
+ * Sloturi pentru FOOD (poți duplica pagina pentru Drinks/Desserts)
+ * filename = cum trebuie urcat în public/images/food/<filename>
+ * target   = dimensiunea de export (lățime x înălțime)
+ */
+const SLOTS = [
+  { label: "Hero", filename: "hero.jpg",    target:[1920,640] },
+  { label: "Starters", filename: "starters.jpg", target:[700,520] },
+  { label: "Salads & Pokes", filename: "salads.jpg", target:[700,520] },
+  { label: "Tacos", filename: "tacos.jpg", target:[700,520] },
+  { label: "Quesadillas", filename: "quesadillas.jpg", target:[700,520] },
+  { label: "Smash Burgers", filename: "burgers.jpg", target:[700,520] },
+  { label: "Fish", filename: "fish.jpg", target:[700,520] },
+  { label: "Meats", filename: "meats.jpg", target:[700,520] },
+  { label: "Kids Menu", filename: "kids.jpg", target:[700,520] },
+  { label: "Desserts (tile)", filename: "desserts.jpg", target:[700,520] }
+];
+
+const $slots = document.getElementById('slots');
+
+function el(tag, attrs={}, html=""){
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) {
+    if (k in n) n[k]=v; else n.setAttribute(k,v);
+  }
+  if (html) n.innerHTML = html;
+  return n;
+}
+
+function toCanvasScaled(img, tw, th){
+  const c = document.createElement('canvas');
+  c.width = tw; c.height = th;
+  const ctx = c.getContext('2d');
+  // crop center pe raport
+  const rTarget = tw/th;
+  const rImg = img.width/img.height;
+  let sx, sy, sw, sh;
+  if (rImg > rTarget){
+    // imagine mai „lată” → tăiem stânga/dreapta
+    sh = img.height;
+    sw = sh * rTarget;
+    sx = (img.width - sw)/2;
+    sy = 0;
+  } else {
+    // imagine mai „îngustă” → tăiem sus/jos
+    sw = img.width;
+    sh = sw / rTarget;
+    sx = 0;
+    sy = (img.height - sh)/2;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, tw, th);
+  return c;
+}
+
+function downloadBlob(name, blob){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+SLOTS.forEach((slot, idx) => {
+  const card = el('div',{className:'card'});
+  const title = el('h3',{}, `${slot.label} → <code>${slot.filename}</code>`);
+  const hint = el('div',{className:'hint'}, `Dimensiune recomandată: ${slot.target[0]}×${slot.target[1]}px`);
+  const thumb = el('img',{className:'thumb', alt:'preview', src:''});
+  const file = el('input',{type:'file', accept:'image/*', id:`f${idx}`});
+  const choose = el('label',{for:`f${idx}`, className:'btn'}, 'Alege poză');
+  const dl = el('button',{className:'btn', disabled:true}, 'Download optimizat');
+  const ok = el('span',{className:'ok', style:'display:none'}, 'Pregătit ✔');
+
+  file.onchange = async () => {
+    const f = file.files?.[0];
+    if (!f) return;
+    const img = new Image();
+    img.onload = async () => {
+      const c = toCanvasScaled(img, slot.target[0], slot.target[1]);
+      thumb.src = c.toDataURL('image/jpeg', 0.82);
+      dl.onclick = async () => {
+        c.toBlob(b => downloadBlob(slot.filename, b), 'image/jpeg', 0.82);
+      };
+      dl.disabled = false;
+      ok.style.display = 'inline';
+    };
+    img.src = URL.createObjectURL(f);
+  };
+
+  const row = el('div',{className:'row'});
+  row.append(choose, dl, ok);
+  card.append(title, hint, thumb, file, row);
+  $slots.append(card);
+});
+</script>
+</body>
+</html>

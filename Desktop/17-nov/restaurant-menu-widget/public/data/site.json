@@ -1,0 +1,8 @@
+{
+  "mode": "seller",
+  "purchaseUrl": "/book-new.html",
+  "reserveUrl": "",
+  "reserveLabel": "Reserve",
+  "languages": ["en", "es", "ro"],
+  "defaultLang": "en"
+}

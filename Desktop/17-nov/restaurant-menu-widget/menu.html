@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MenuFlow — Menu</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
+  <link rel="alternate icon" href="/favicon.ico">
+
+  <!-- SEO -->
+  <meta name="description" content="MenuFlow demo: embeddable restaurant menu widget with multiple layouts, i18n and theming." />
+  <link rel="canonical" href="https://menuflow.ro/menu.html" />
+  <meta name="theme-color" content="#111827" />
+
+  <!-- OG/Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MenuFlow — Menu">
+  <meta property="og:description" content="Explore the menu demo: multiple layouts, instant search, categories, and localization.">
+  <meta property="og:url" content="https://menuflow.ro/menu.html">
+  <meta property="og:image" content="https://menuflow.ro/images/brand/hero-restaurant-1280.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MenuFlow — Menu">
+  <meta name="twitter:description" content="Explore the menu demo: multiple layouts, instant search, categories, and localization.">
+  <meta name="twitter:image" content="https://menuflow.ro/images/brand/hero-restaurant-1280.jpg">
+
+  <!-- Hreflang -->
+  <link rel="alternate" href="https://menuflow.ro/menu.html?lang=en" hreflang="en">
+  <link rel="alternate" href="https://menuflow.ro/menu.html?lang=ro" hreflang="ro">
+  <link rel="alternate" href="https://menuflow.ro/menu.html?lang=es" hreflang="es">
+  <link rel="alternate" href="https://menuflow.ro/menu.html" hreflang="x-default">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "MenuFlow — Menu",
+    "url": "https://menuflow.ro/menu.html"
+  }
+  </script>
+
+  <!-- Preload data -->
+  <link rel="preload" as="fetch" href="/data/food.index.json" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="/data/drinks.json" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/styles/menu.css" />
+  <style>
+    /* Mini-styles pentru lightbox; restul rămâne în /styles/menu.css */
+    .mf-lightbox{border:0;padding:0;background:transparent}
+    .mf-lightbox::backdrop{background:rgba(0,0,0,.65)}
+    .mf-lightbox img{max-width:90vw;max-height:90vh;display:block;border-radius:1rem}
+    .mf-close{position:absolute;top:.5rem;right:.75rem;border:1px solid #2a2b2e;border-radius:.5rem;background:#141416;color:#e6e6e6}
+    .mf-food-tile__grid img{cursor:zoom-in}
+    .menu-watermark,.mf-food-tile__grid::before,.mf-food-tile__grid::after{pointer-events:none}
+  </style>
+</head>
+<body>
+
+  <!-- === TOP BAR === -->
+  <top-bar
+    style="--tb-maxw:100vw; --tb-padding-x:clamp(1rem,4vw,3rem); --tb-gap:2rem; --tb-logo-size:2.5rem; --tb-logo-radius:0.5rem;"
+    brand="MenuFlow"
+    logo-src="/images/brand/logo.svg"
+    cta-label="Book new"
+    cta-href="book-new.html"
+    links='[
+      {"label":"Home","href":"index.html"},
+      {"label":"Menu","href":"menu.html"},
+      {"label":"Demos","href":"index.html#demos"},
+      {"label":"Contact","href":"contact.html"},
+      {"label":"Marketing","href":"marketing.html"}
+    ]'>
+  </top-bar>
+
+  <main class="menu-container">
+    <!-- HERO -->
+    <section id="category-hero" class="hero" aria-live="polite">
+      <div class="hero__overlay"></div>
+      <h1 id="story-title" class="hero__title">Drinks</h1>
+    </section>
+
+    <!-- Banda neagră cu 3 casete -->
+    <nav class="category-strip" aria-label="Categories"></nav>
+
+    <!-- Panou cu fundal + watermark -->
+    <section class="menu-section-with-bg" style="--menu-bg:url('/assets/raw/bg/menu-bg.png')">
+      <div class="menu-panel">
+        <img class="menu-watermark" src="/assets/raw/bg/menu-bg.png" alt="" aria-hidden="true">
+
+        <!-- LANDING "Food" (galerie de categorii) -->
+        <section id="food-landing" hidden aria-label="Food categories">
+          <div class="food-grid"><!-- completat din JSON --></div>
+        </section>
+
+        <!-- Lightbox global pentru imagini -->
+        <dialog id="mf-lightbox" class="mf-lightbox">
+          <button class="mf-close" aria-label="Close">×</button>
+          <img id="mf-lightbox-img" alt="">
+        </dialog>
+
+        <!-- LISTA clasică pentru Drinks/Desserts -->
+        <menu-app
+          data-src="/data/drinks.json"
+          data-groups="/data/menu-groups.json"
+          look="luxe"
+          density="compact"
+          style="
+            --mf-maxw: 74rem;
+            --mf-pad-x: clamp(1rem,4vw,1.5rem);
+            --menu-surface: transparent;
+            --menu-bg: transparent;
+            --menu-card-surface: transparent;
+            --menu-card-bg: transparent;
+            --menu-card-border-col: transparent;
+            --menu-border-col: transparent;
+            --menu-ink: #f8f7f5;
+            --menu-muted-ink: #cbd5e1;
+          ">
+        </menu-app>
+      </div>
+    </section>
+  </main>
+
+  <site-footer id="contact"></site-footer>
+
+  <!-- Vite entry: OBLIGATORIU pentru web components -->
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- Router + renderer pentru landing Food -->
+  <script type="module">
+    const t = (obj, lang, dflt='en') => {
+      if (!obj || typeof obj !== 'object') return obj || '';
+      const l = (lang || dflt).toLowerCase();
+      return obj[l] || obj[dflt] || obj.en || Object.values(obj)[0] || '';
+    };
+
+    const lang = (new URLSearchParams(location.search).get('lang') || navigator.language.slice(0,2) || 'en').toLowerCase();
+    const landing   = document.getElementById('food-landing');
+    const menuApp   = document.querySelector('menu-app');
+    const heroTitle = document.getElementById('story-title');
+
+    // Lightbox refs
+    const lb    = document.getElementById('mf-lightbox');
+    const lbImg = document.getElementById('mf-lightbox-img');
+    const lbX   = lb.querySelector('.mf-close');
+
+    lbX.addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && lb.open) lb.close(); });
+
+    // === LANDING: din /data/food.index.json ===
+    async function showFoodLanding() {
+      if (!landing) return;
+      landing.hidden = false;
+      if (menuApp) menuApp.style.display = 'none';
+      if (heroTitle) heroTitle.textContent = 'Food';
+
+      if (!landing.dataset.ready) {
+        let data;
+        try {
+          const res  = await fetch('/data/food.index.json?v=1', { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          data = await res.json();
+        } catch (err) {
+          console.error('Food data error:', err);
+          landing.querySelector('.food-grid').innerHTML = `<p style="opacity:.7">Nu am putut încărca meniul.</p>`;
+          landing.dataset.ready = '1';
+          return;
+        }
+
+        const grid = landing.querySelector('.food-grid');
+        grid.innerHTML = (data.tiles || []).map(tile => {
+          const imgs = (tile.images || []).slice(0,4);
+       const rating = (typeof cat.rating === 'number') ? cat.rating.toFixed(1) : '';
+        return `
+          <article class="mf-food-tile" data-slug="${cat.id}">
+            <div class="mf-food-tile__title">${df(cat.title)}</div>
+            <div class="mf-food-tile__grid">
+              ${rating ? `<div class="mf-rating">★ ${rating}</div>` : ''}
+              ${imgs.map(src => `<img src="${src}" alt="" loading="lazy" onerror="this.style.opacity=.25">`).join('')}
+            </div>
+          </article>
+        `;
+
+
+        }).join('');
+
+        // CLICK HANDLER — prioritate pentru imagine, apoi card
+        grid.addEventListener('click', (e) => {
+          const img = e.target.closest('.mf-food-tile__grid img');
+          if (img) {
+            e.stopPropagation();
+            lbImg.src = img.src;
+            lb.showModal();
+            return;
+          }
+          const card = e.target.closest('.mf-food-tile');
+          if (card) {
+            const slug = card.dataset.slug || '';
+            landing.hidden = true;
+            if (menuApp) {
+              menuApp.style.display = '';
+              const evt = new CustomEvent('menu:goto-section', { detail: { group: 'food', section: slug } });
+              menuApp.dispatchEvent(evt);
+            }
+            if (location.hash !== `#grp-food:${slug}`) history.replaceState(null, '', `#grp-food:${slug}`);
+          }
+        });
+
+        // ACCESIBILITATE tastatură
+        grid.addEventListener('keydown', (e) => {
+          const isCard = e.target.classList?.contains('mf-food-tile');
+          if (isCard && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            e.target.click();
+          }
+        });
+
+        // Fallback ascundere imagini rupte
+        grid.querySelectorAll('img').forEach(img=>{
+          img.addEventListener('error', ()=> { img.style.display = 'none'; });
+        });
+
+        landing.dataset.ready = '1';
+      }
+    }
+
+    function showList() {
+      if (landing) landing.hidden = true;
+      if (menuApp) {
+        menuApp.style.display = '';
+        if (heroTitle) heroTitle.textContent = 'Drinks';
+      }
+    }
+
+    function routeFromHash() {
+      const h = (location.hash || '').toLowerCase();
+      const isFoodLanding = h.startsWith('#grp-food') || h === '#grp=food' || h === '#grp:food';
+      if (isFoodLanding) { showFoodLanding(); return; }
+      showList();
+    }
+
+    window.addEventListener('hashchange', routeFromHash);
+    routeFromHash();
+
+    // Dev helper (opțional)
+    if (import.meta.env.DEV) {
+      const footer = document.createElement('footer');
+      footer.className = 'menu-footer';
+      footer.innerHTML = `<small><a href="/tools/image-prep.html" target="_blank" rel="nofollow noopener" style="opacity:.6;">🛠 Image Prep Tool</a></small>`;
+      document.querySelector('.menu-container')?.appendChild(footer);
+    }
+  </script>
+
+  <noscript>This page requires JavaScript to render the interactive menu.</noscript>
+</body>
+</html>

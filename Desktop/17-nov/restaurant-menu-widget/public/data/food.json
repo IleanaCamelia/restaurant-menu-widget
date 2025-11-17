@@ -1,0 +1,105 @@
+{
+  "i18n": { "default": "en", "supported": ["en", "ro", "es"] },
+  "title": { "en": "Food", "ro": "Mâncare", "es": "Comida" },
+  "gallery": [
+    {
+      "id": "starters",
+      "title": { "en": "Starters", "ro": "Starters", "es": "Entrantes" },
+      "items": [
+        { "src": "/assets/food-gallery/food1.webp", "name": { "en": "Guacamole", "ro": "Guacamole", "es": "Guacamole" } },
+        { "src": "/assets/food-gallery/food2.webp", "name": { "en": "Nachos with Cheese", "ro": "Nachos with Cheese", "es": "Nachos con Queso" } },
+        { "src": "/assets/food-gallery/food3.webp", "name": { "en": "Prawn Aguachile", "ro": "Prawn Aguachile", "es": "Aguachile de Gambas" } },
+        { "src": "/assets/food-gallery/food4.webp", "name": { "en": "TNT Prawns", "ro": "TNT Prawns", "es": "Langostinos TNT" } },
+        { "src": "/assets/food-gallery/food5.webp", "name": { "en": "Squid Rings", "ro": "Squid Rings", "es": "Anillas de Calamar" } },
+        { "src": "/assets/food-gallery/food6.webp", "name": { "en": "Iberian Ham", "ro": "Iberian Ham", "es": "Jamón Ibérico" } },
+        { "src": "/assets/food-gallery/food7.webp", "name": { "en": "Croquettes", "ro": "Croquettes", "es": "Croquetas" } },
+        { "src": "/assets/food-gallery/food8.webp", "name": { "en": "Tuna Tartare", "ro": "Tuna Tartare", "es": "Tartar de Atún" } },
+        { "src": "/assets/food-gallery/food9.webp", "name": { "en": "Grilled Vegetables", "ro": "Grilled Vegetables", "es": "Parillada de Verduras" } },
+        { "src": "/assets/food-gallery/food10.webp", "name": { "en": "Bread with Aioli", "ro": "Bread with Aioli", "es": "Pan con Alioli" } }
+      ]
+    },
+
+    {
+      "id": "salads_pokes",
+      "title": { "en": "Salads & Pokes", "ro": "Salads & Pokes", "es": "Ensaladas & Pokes" },
+      "items": [
+        { "src": "/assets/food-gallery/food11.webp", "name": { "en": "Caesar Salad", "ro": "Caesar Salad", "es": "Ensalada César" } },
+        { "src": "/assets/food-gallery/food12.webp", "name": { "en": "Prawn Salad", "ro": "Prawn Salad", "es": "Ensalada de Langostinos" } },
+        { "src": "/assets/food-gallery/food13.webp", "name": { "en": "Chicken Poke Bowl", "ro": "Chicken Poke Bowl", "es": "Poke de Pollo" } },
+        { "src": "/assets/food-gallery/food14.webp", "name": { "en": "Tuna Poke Bowl", "ro": "Tuna Poke Bowl", "es": "Poke de Atún" } },
+        { "src": "/assets/food-gallery/food15.webp", "name": { "en": "Hawaiian Poke Bowl", "ro": "Hawaiian Poke Bowl", "es": "Poke Hawaii" } }
+      ]
+    },
+
+    {
+      "id": "tacos",
+      "title": { "en": "Tacos", "ro": "Tacos", "es": "Tacos" },
+      "items": [
+        { "src": "/assets/food-gallery/food16.webp", "name": { "en": "Beef Tacos", "ro": "Beef Tacos", "es": "Tacos de Ternera" } },
+        { "src": "/assets/food-gallery/food17.webp", "name": { "en": "Chicken Tacos", "ro": "Chicken Tacos", "es": "Tacos de Pollo" } },
+        { "src": "/assets/food-gallery/food18.webp", "name": { "en": "Prawn Tacos", "ro": "Prawn Tacos", "es": "Tacos de Gambas" } },
+        { "src": "/assets/food-gallery/food19.webp", "name": { "en": "Tuna Tacos", "ro": "Tuna Tacos", "es": "Tacos de Atún" } },
+        { "src": "/assets/food-gallery/food20.webp", "name": { "en": "Hawaiian Pork Tacos", "ro": "Hawaiian Pork Tacos", "es": "Tacos Hawaii" } }
+      ]
+    },
+
+    {
+      "id": "quesadillas",
+      "title": { "en": "Quesadillas", "ro": "Quesadillas", "es": "Quesadillas" },
+      "items": [
+        { "src": "/assets/food-gallery/food21.webp", "name": { "en": "Cheese Quesadilla", "ro": "Cheese Quesadilla", "es": "Quesadilla con Queso" } },
+        { "src": "/assets/food-gallery/food22.webp", "name": { "en": "Mushroom Quesadilla", "ro": "Mushroom Quesadilla", "es": "Quesadilla de Champiñones" } },
+        { "src": "/assets/food-gallery/food23.webp", "name": { "en": "Chicken Quesadilla", "ro": "Chicken Quesadilla", "es": "Quesadilla de Pollo" } }
+      ]
+    },
+
+    {
+      "id": "smash_burgers",
+      "title": { "en": "Smash Burgers", "ro": "Smash Burgers", "es": "Smash Burgers" },
+      "items": [
+        { "src": "/assets/food-gallery/food24.webp", "name": { "en": "Cozumel Burger", "ro": "Cozumel Burger", "es": "Hamburguesa Cozumel" } },
+        { "src": "/assets/food-gallery/food25.webp", "name": { "en": "Cheese Burger", "ro": "Cheese Burger", "es": "Hamburguesa con Queso" } },
+        { "src": "/assets/food-gallery/food26.webp", "name": { "en": "Big Xhaman", "ro": "Big Xhaman", "es": "Big Xhaman" } },
+        { "src": "/assets/food-gallery/food27.webp", "name": { "en": "Mamaxita", "ro": "Mamaxita", "es": "Mamaxita" } },
+        { "src": "/assets/food-gallery/food28.webp", "name": { "en": "Barbacoa Burger", "ro": "Barbacoa Burger", "es": "Hamburguesa Barbacoa" } },
+        { "src": "/assets/food-gallery/food29.webp", "name": { "en": "Veggie Burger", "ro": "Veggie Burger", "es": "Hamburguesa Vegetariana" } },
+        { "src": "/assets/food-gallery/food30.webp", "name": { "en": "Xickenitzal", "ro": "Xickenitzal", "es": "Xickenitzal" } }
+      ]
+    },
+
+    {
+      "id": "fish",
+      "title": { "en": "Fish", "ro": "Fish", "es": "Pescados" },
+      "items": [
+        { "src": "/assets/food-gallery/food31.webp", "name": { "en": "Grilled Salmon", "ro": "Grilled Salmon", "es": "Salmón a la Plancha" } },
+        { "src": "/assets/food-gallery/food32.webp", "name": { "en": "Marinated Tuna", "ro": "Marinated Tuna", "es": "Atún Marinado" } },
+        { "src": "/assets/food-gallery/food33.webp", "name": { "en": "Fried Squid", "ro": "Fried Squid", "es": "Calamar Frito" } },
+        { "src": "/assets/food-gallery/food34.webp", "name": { "en": "Steamed Mussels", "ro": "Steamed Mussels", "es": "Mejillones al Vapor" } },
+        { "src": "/assets/food-gallery/food35.webp", "name": { "en": "Grilled Coquinas", "ro": "Grilled Coquinas", "es": "Coquinas a la Plancha" } }
+      ]
+    },
+
+    {
+      "id": "meats",
+      "title": { "en": "Meats", "ro": "Meats", "es": "Carnes" },
+      "items": [
+        { "src": "/assets/food-gallery/food36.webp", "name": { "en": "Classic Escalope", "ro": "Classic Escalope", "es": "Escalope Clásico" } },
+        { "src": "/assets/food-gallery/food37.webp", "name": { "en": "Neapolitan Escalope", "ro": "Neapolitan Escalope", "es": "Escalope Napolitano" } },
+        { "src": "/assets/food-gallery/food38.webp", "name": { "en": "Spicy Escalope", "ro": "Spicy Escalope", "es": "Escalope a la Diabla" } },
+        { "src": "/assets/food-gallery/food39.webp", "name": { "en": "Pork Ribs", "ro": "Pork Ribs", "es": "Costillas de Cerdo" } },
+        { "src": "/assets/food-gallery/food40.webp", "name": { "en": "Angus Entrecôte", "ro": "Angus Entrecôte", "es": "Entrecôte Angus" } },
+        { "src": "/assets/food-gallery/food41.webp", "name": { "en": "Tenderloin", "ro": "Tenderloin", "es": "Solomillo" } },
+        { "src": "/assets/food-gallery/food42.webp", "name": { "en": "Surf & Turf", "ro": "Surf & Turf", "es": "Surf & Turf" } }
+      ]
+    },
+
+    {
+      "id": "kids_menu",
+      "title": { "en": "Kids Menu", "ro": "Kids Menu", "es": "Menú Niños" },
+      "items": [
+        { "src": "/assets/food-gallery/food43.webp", "name": { "en": "Mini Burger", "ro": "Mini Burger", "es": "Mini Hamburguesa" } },
+        { "src": "/assets/food-gallery/food44.webp", "name": { "en": "Chicken Nuggets", "ro": "Chicken Nuggets", "es": "Nuggets de Pollo" } }
+      ]
+    }
+  ]
+}

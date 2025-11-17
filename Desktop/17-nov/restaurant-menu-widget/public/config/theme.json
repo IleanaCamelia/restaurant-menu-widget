@@ -1,0 +1,11 @@
+{
+  "colors": {
+    "bg": "#ffffff",
+    "border": "#e5e7eb"
+  },
+  "backgroundImage": "/images/brand/hero-restaurant-1280.jpg",
+  "layout": {
+    "cardRadius": 12,
+    "thumbHeight": 140
+  }
+}

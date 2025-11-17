@@ -1,0 +1,12 @@
+{
+  "base": "bistro",
+  "sizes": [
+    320,
+    640,
+    960,
+    1280,
+    1600
+  ],
+  "lqip": "bistro.lqip.txt",
+  "htmlHint": "<picture>\n  <source type=\"image/avif\" srcset=\"/images/bistro-320.avif 320w, /images/bistro-640.avif 640w, /images/bistro-960.avif 960w, /images/bistro-1280.avif 1280w, /images/bistro-1600.avif 1600w\" sizes=\"(max-width: 800px) 100vw, 800px\">\n  <source type=\"image/webp\" srcset=\"/images/bistro-320.webp 320w, /images/bistro-640.webp 640w, /images/bistro-960.webp 960w, /images/bistro-1280.webp 1280w, /images/bistro-1600.webp 1600w\" sizes=\"(max-width: 800px) 100vw, 800px\">\n  <img src=\"/images/bistro-640.jpg\"\n       srcset=\"/images/bistro-320.jpg 320w, /images/bistro-640.jpg 640w, /images/bistro-960.jpg 960w, /images/bistro-1280.jpg 1280w, /images/bistro-1600.jpg 1600w\"\n       sizes=\"(max-width: 800px) 100vw, 800px\"\n       alt=\"\"\n       loading=\"lazy\" decoding=\"async\" />\n</picture>"
+}

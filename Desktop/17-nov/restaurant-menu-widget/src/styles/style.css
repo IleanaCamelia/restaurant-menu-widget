@@ -1,0 +1,11 @@
+/* styles/style.css — neutru, fără efecte globale */
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Eliminat: culori/linii globale, .card, #app, .logo, butoane, etc. */
+/* Nu seta culori sau background pe :root aici. */
+/* Link/buton/typography se gestionează în brand.css & widget.css. */

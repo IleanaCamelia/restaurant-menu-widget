@@ -1,0 +1,35 @@
+{
+  "defaultGroup": "drinks",
+  "groups": [
+    {
+      "id": "drinks",
+      "src": "/data/drinks.json",
+      "label": {
+        "en": "Drinks",
+        "ro": "Băuturi",
+        "es": "Bebidas"
+      },
+      "image": "/assets/raw/hero/drinks.jpg"
+    },
+    {
+      "id": "food",
+      "src": "/data/food.json",
+      "label": {
+        "en": "Food",
+        "ro": "Mâncare",
+        "es": "Comida"
+      },
+      "image": "/assets/raw/hero/food.jpg"
+    },
+    {
+      "id": "desserts",
+      "src": "/data/desserts.json",
+      "label": {
+        "en": "Desserts",
+        "ro": "Deserturi",
+        "es": "Postres"
+      },
+      "image": "/assets/raw/hero/desserts.jpg"
+    }
+  ]
+}

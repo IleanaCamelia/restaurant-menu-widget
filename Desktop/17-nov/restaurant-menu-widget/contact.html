@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MenuFlow — Contact</title>
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
+    <link rel="alternate icon" href="/favicon.ico">
+
+    <!-- SEO -->
+    <meta name="description" content="Contactează echipa MenuFlow pentru demo-uri, integrări sau proiecte personalizate." />
+    <link rel="canonical" href="https://menuflow.ro/contact.html" />
+    <meta name="theme-color" content="#111827" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MenuFlow — Contact" />
+    <meta property="og:description" content="Contactează echipa MenuFlow pentru demo-uri, integrări sau proiecte personalizate." />
+    <meta property="og:url" content="https://menuflow.ro/contact.html" />
+    <meta property="og:image" content="https://menuflow.ro/images/brand/hero-restaurant-1280.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MenuFlow — Contact" />
+    <meta name="twitter:description" content="Contactează echipa MenuFlow pentru demo-uri, integrări sau proiecte personalizate." />
+    <meta name="twitter:image" content="https://menuflow.ro/images/brand/hero-restaurant-1280.jpg" />
+
+    <!-- Hreflang (dacă folosești ?lang=) -->
+    <link rel="alternate" href="https://menuflow.ro/contact.html?lang=en" hreflang="en">
+    <link rel="alternate" href="https://menuflow.ro/contact.html?lang=es" hreflang="es">
+    <link rel="alternate" href="https://menuflow.ro/contact.html?lang=ro" hreflang="ro">
+    <link rel="alternate" href="https://menuflow.ro/contact.html" hreflang="x-default">
+
+    <!-- JSON-LD ContactPage -->
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"ContactPage",
+      "name":"MenuFlow — Contact",
+      "url":"https://menuflow.ro/contact.html",
+      "about":{"@type":"Organization","name":"MenuFlow"}
+    }
+    </script>
+
+    <!-- Fonts (ok în dev; în prod le va gestiona bundlerul) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Stiluri: în prod servește CSS-ul generat de Vite, nu /src/... -->
+    <!-- <link rel="stylesheet" href="/assets/brand-xxxxx.css" />
+         <link rel="stylesheet" href="/assets/home-xxxxx.css" /> -->
+  </head>
+
+  <body>
+      <top-bar
+      style="--tb-maxw: 100vw; --tb-padding-x: clamp(1rem, 4vw, 3rem); --tb-gap: 2rem;"
+      brand="MenuFlow"
+      logo-src="/images/brand/logo.svg"
+      cta-label="Book new"
+      cta-href="book-new.html"
+      links='[
+        {"label":"Home","href":"index.html"},
+        {"label":"Menu","href":"menu.html"},
+        {"label":"Demos","href":"index.html#demos"},
+        {"label":"Contact","href":"contact.html"},
+        {"label":"Marketing","href":"marketing.html"}
+      ]'
+      style="--tb-logo-size:2.5rem; --tb-logo-radius:0.5rem;">
+    </top-bar>
+
+
+
+    <main class="page-content" aria-labelledby="contact-title">
+      <section class="contact-section">
+        <div class="container">
+          <h1 id="contact-title" data-i18n="contact.title">Contact MenuFlow</h1>
+          <p id="contact-intro" data-i18n="contact.intro">
+            Contactează-ne pentru integrarea widgetului, consultanță de brand sau proiecte personalizate.
+          </p>
+
+          <form id="contact-form"
+                class="contact-form"
+                action="https://formspree.io/f/XYZabcd"
+                method="POST"
+                novalidate
+                data-enhanced="true">
+            <fieldset>
+              <legend class="sr-only" data-i18n="contact.detailsLegend">Detalii contact</legend>
+
+              <label for="name" id="label-name" data-i18n="contact.nameLabel">Nume</label>
+              <input id="name" name="name" type="text" required minlength="2" autocomplete="name" inputmode="text" aria-describedby="name-help" />
+              <small id="name-help" class="help-text" data-i18n="contact.nameHelp">Numele tău complet.</small>
+
+              <label for="email" id="label-email" data-i18n="contact.emailLabel">Email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" />
+
+              <label for="message" id="label-message" data-i18n="contact.messageLabel">Mesaj</label>
+              <textarea id="message" name="message" rows="6" required minlength="10" maxlength="2000" aria-describedby="message-help"></textarea>
+              <small id="message-help" class="help-text" data-i18n="contact.messageHelp">Spune-ne scopul (demo, integrare, proiect custom).</small>
+
+              <!-- Anti-spam -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <input type="hidden" name="ts" id="ts" />
+              <input type="hidden" name="_subject" value="Contact MenuFlow" />
+              <input type="hidden" name="_replyto" value="" />
+
+              <div class="form-actions">
+                <button class="btn primary" type="submit" id="submit-btn" data-i18n="contact.submit">Trimite mesajul</button>
+                <div id="form-status" role="status" aria-live="polite" class="status"></div>
+                
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+
+    <!-- IMPORTANT: include bundle-ul care definește web components + i18n -->
+    <script type="module" src="/src/main.js"></script>
+ 
+
+    <noscript>JavaScript is required for the interactive header, footer and form enhancements.</noscript>
+
+    <style>
+      .hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+      .status { margin-left: 1rem; font-size: .95rem; }
+      .error { color: #b00020; }
+      .success { color: #0b7a0b; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+      .contact-form label { display:block; margin-top: 1rem; font-weight: 600; }
+      .contact-form input, .contact-form textarea { width: 100%; }
+      .form-actions { display:flex; align-items:center; gap:.75rem; margin-top:1rem; }
+    </style>
+  </body>
+</html>

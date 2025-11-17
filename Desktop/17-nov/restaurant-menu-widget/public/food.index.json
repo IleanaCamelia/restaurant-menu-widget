@@ -1,0 +1,157 @@
+{
+  "i18n": {
+    "default": "en",
+    "supported": [
+      "en",
+      "ro",
+      "es"
+    ]
+  },
+  "title": {
+    "en": "Food",
+    "ro": "Mâncare",
+    "es": "Comida"
+  },
+  "tiles": [
+    {
+      "slug": "starters",
+      "title": {
+        "en": "Starters",
+        "ro": "Starters",
+        "es": "Entrantes"
+      },
+      "images": [
+        "/assets/food-gallery/food1.webp",
+        "/assets/food-gallery/food2.webp",
+        "/assets/food-gallery/food3.webp",
+        "/assets/food-gallery/food4.webp",
+        "/assets/food-gallery/food5.webp",
+        "/assets/food-gallery/food6.webp",
+        "/assets/food-gallery/food7.webp",
+        "/assets/food-gallery/food8.webp",
+        "/assets/food-gallery/food9.webp",
+        "/assets/food-gallery/food10.webp"
+      ],
+      "rating": null,
+      "price": null
+    },
+    {
+      "slug": "salads_pokes",
+      "title": {
+        "en": "Salads & Pokes",
+        "ro": "Salads & Pokes",
+        "es": "Ensaladas & Pokes"
+      },
+      "images": [
+        "/assets/food-gallery/food11.webp",
+        "/assets/food-gallery/food12.webp",
+        "/assets/food-gallery/food13.webp",
+        "/assets/food-gallery/food14.webp",
+        "/assets/food-gallery/food15.webp"
+      ],
+      "rating": null,
+      "price": null
+    },
+    {
+      "slug": "tacos",
+      "title": {
+        "en": "Tacos",
+        "ro": "Tacos",
+        "es": "Tacos"
+      },
+      "images": [
+        "/assets/food-gallery/food16.webp",
+        "/assets/food-gallery/food17.webp",
+        "/assets/food-gallery/food18.webp",
+        "/assets/food-gallery/food19.webp",
+        "/assets/food-gallery/food20.webp"
+      ],
+      "rating": null,
+      "price": null
+    },
+    {
+      "slug": "quesadillas",
+      "title": {
+        "en": "Quesadillas",
+        "ro": "Quesadillas",
+        "es": "Quesadillas"
+      },
+      "images": [
+        "/assets/food-gallery/food21.webp",
+        "/assets/food-gallery/food22.webp",
+        "/assets/food-gallery/food23.webp"
+      ],
+      "rating": null,
+      "price": null
+    },
+    {
+      "slug": "smash_burgers",
+      "title": {
+        "en": "Smash Burgers",
+        "ro": "Smash Burgers",
+        "es": "Smash Burgers"
+      },
+      "images": [
+        "/assets/food-gallery/food24.webp",
+        "/assets/food-gallery/food25.webp",
+        "/assets/food-gallery/food26.webp",
+        "/assets/food-gallery/food27.webp",
+        "/assets/food-gallery/food28.webp",
+        "/assets/food-gallery/food29.webp",
+        "/assets/food-gallery/food30.webp"
+      ],
+      "rating": null,
+      "price": null
+    },
+    {
+      "slug": "fish",
+      "title": {
+        "en": "Fish",
+        "ro": "Fish",
+        "es": "Pescados"
+      },
+      "images": [
+        "/assets/food-gallery/food31.webp",
+        "/assets/food-gallery/food32.webp",
+        "/assets/food-gallery/food33.webp",
+        "/assets/food-gallery/food34.webp",
+        "/assets/food-gallery/food35.webp"
+      ],
+      "rating": null,
+      "price": null
+    },
+    {
+      "slug": "meats",
+      "title": {
+        "en": "Meats",
+        "ro": "Meats",
+        "es": "Carnes"
+      },
+      "images": [
+        "/assets/food-gallery/food36.webp",
+        "/assets/food-gallery/food37.webp",
+        "/assets/food-gallery/food38.webp",
+        "/assets/food-gallery/food39.webp",
+        "/assets/food-gallery/food40.webp",
+        "/assets/food-gallery/food41.webp",
+        "/assets/food-gallery/food42.webp"
+      ],
+      "rating": null,
+      "price": null
+    },
+    {
+      "slug": "kids_menu",
+      "title": {
+        "en": "Kids Menu",
+        "ro": "Kids Menu",
+        "es": "Menú Niños"
+      },
+      "images": [
+        "/assets/food-gallery/food43.webp",
+        "/assets/food-gallery/food44.webp"
+      ],
+      "rating": null,
+      "price": null
+    }
+  ]
+}

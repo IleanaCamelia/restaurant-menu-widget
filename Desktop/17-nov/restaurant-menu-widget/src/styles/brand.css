@@ -1,0 +1,42 @@
+/* ===================================================================
+   brand.css — Brand tokens + Daypart skin (AM / MID / PM) pentru <top-bar>
+   =================================================================== */
+
+/* ---------- Brand tokens (global) ---------- */
+/* brand.css = doar valori */
+:root {
+  --brown-metallic: #e2b87d;            /* aur metalic */
+  --bronze: #8B6F47;          /* bronz */
+  --purple-metallic: #3B1C5C; /* mov metalic */
+  --purple-800: #2B1246;
+   --tb-padding-x: 2rem;   /* spațiu stânga/dreapta */
+  --tb-gap: 1rem;
+
+  --brand: var(--purple-metallic);
+  --brand-600: var(--purple-800);
+
+  --brand-ink: #1E1E1E;
+  --brand-fg-on-dark: #F8F7F5;
+  --brand-font: 'Inter', system-ui, sans-serif;
+
+  /* variabile top-bar pentru dayparts */
+  --tb-logo-size: 36px;
+  --tb-logo-radius: 8px;
+  --tb-logo-bg: transparent;
+  --tb-logo-border: rgba(0,0,0,.08);
+}
+/* Dayparts = doar setări de variabile, nu stil */
+body.day-am {
+  --tb-bg: var(--brown-metallic);
+  --tb-fg: var(--brand-ink);
+  --tb-accent: var(--brand);
+  --tb-bg-image: url('/images/brand/am-sunrise.png');
+}
+
+
+body.day-pm {
+  --tb-bg: var(--purple-800);
+  --tb-fg: var(--brand-fg-on-dark);
+  --tb-accent: var(--brown-metallic);
+  --tb-bg-image: url('/images/brand/pm-evening.webp');
+}

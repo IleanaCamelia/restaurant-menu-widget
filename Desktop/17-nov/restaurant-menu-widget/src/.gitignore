@@ -1,0 +1,17 @@
+# Node / Build
+node_modules/
+dist/
+.vite/
+.cache/
+.DS_Store
+
+# Media generate automat
+public/media/optimized/
+public/media/video/
+
+# Loguri / temporare
+*.log
+logs/
+tmp/
+temp/
+Thumbs.db

@@ -1,0 +1,37 @@
+{
+  "langs.flag.en": "Engleză",
+  "langs.flag.es": "Spaniolă",
+  "langs.flag.ro": "Română",
+  "menu.title": "Meniu",
+
+  "hero.title": "MenuFlow",
+  "hero.lead": "Un widget de meniu rapid, ușor de integrat, cu mai multe layout-uri, localizare și temare.",
+  "cta.viewMenu": "Vezi meniul",
+  "cta.seeDemos": "Vezi layout-urile demo",
+  "cta.github": "GitHub",
+
+  "demos.title": "Demo layouts",
+  "demos.sub": "Alege un layout și vezi datele randate instant.",
+
+  "langs.title": "Disponibil în limba ta",
+  "langs.note": "Schimbă instant între engleză, spaniolă și română.",
+  "langs.valueCopy": "MenuFlow este un widget de meniu pentru restaurante, rapid și ușor de integrat. Alegi un layout, îți încarci produsele și ai imediat căutare, categorii și localizare în 3 limbi.",
+
+  "features.title": "De ce MenuFlow",
+
+  "ctaFooter.title": "Îl vrei pe site-ul restaurantului tău?",
+  "ctaFooter.body": "Te ajutăm cu integrarea, reglajele de design și conectarea datelor.",
+  "ctaFooter.button": "Contactează-ne",
+
+  
+  "contact.title": "Contact MenuFlow",
+  "contact.intro": "Contactează-ne pentru integrarea widgetului, consultanță de brand sau proiecte personalizate.",
+  "contact.detailsLegend": "Detalii contact",
+  "contact.nameLabel": "Nume",
+  "contact.nameHelp": "Numele tău complet.",
+  "contact.emailLabel": "Email",
+  "contact.messageLabel": "Mesaj",
+  "contact.messageHelp": "Spune-ne scopul (demo, integrare, proiect personalizat).",
+  "contact.submit": "Trimite mesajul"
+}
+

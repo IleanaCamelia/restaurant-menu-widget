@@ -1,0 +1,99 @@
+/* ========== Foundations ========== */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  /* NU forțăm o culoare de text/ bg aici – lăsăm tema să decidă */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Legăm culorile implicit de brand (definite în brand.css) */
+  --link: var(--brand, #6b46c1);
+  --link-hover: var(--brand-600, #553c9a);
+}
+
+/* Linkuri pe brand */
+a {
+  font-weight: 500;
+  color: var(--link);
+  text-decoration: inherit;
+}
+a:hover { color: var(--link-hover); }
+
+/* ========== Page Layout (fixează top bar sus și footer jos) ========== */
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;   /* header -> content -> footer */
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Custom elements folosite ca blocuri full-width */
+top-bar, site-footer, demo-gallery, main.page-content {
+  display: block;
+  width: 100%;
+}
+
+/* Top bar rămâne sus la scroll */
+top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  /* Citește variabilele setate din brand.css */
+  background: var(--tb-bg, #1C0D30);               /* mov închis fallback */
+  color: var(--tb-fg, #F8F7F5);
+  border-bottom: 1px solid var(--tb-border, #120824);
+}
+
+/* Conținutul se întinde între header și footer */
+.page-content {
+  flex: 1;
+}
+
+/* Footer full-width la bază (nu fixed) */
+site-footer {
+  background: var(--ft-bg, #1f1a17);
+  color: var(--ft-fg, #f8f7f5);
+  border-top: 1px solid var(--ft-border, #2a2421);
+}
+site-footer a { color: var(--ft-link, #C49A3F); }
+site-footer a:hover { text-decoration: underline; }
+
+/* ========== Typography & misc ========== */
+h1 { line-height: 1.1; }
+
+/* IMPORTANT: Eliminăm stilurile demo care stricau layout-ul global */
+/* .card { padding: 2em; }  ← ȘTERS, producea efecte secundare */
+/* .logo …  ← ȘTERS dacă nu mai folosești acel demo */
+
+/* Butoane pe brand, dar non-invaziv – componenta poate suprascrie */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--brand, #1a1a1a);
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.25s, transform .15s ease;
+}
+button:hover { border-color: var(--brand-600, #646cff); }
+button:focus,
+button:focus-visible { outline: 3px solid var(--brand, #6b46c1); outline-offset: 2px; }
+
+/* ========== Light mode ========== */
+/* Nu suprascriem violent culorile – doar ajustări minore */
+@media (prefers-color-scheme: light) {
+  a:hover { color: var(--link-hover); }
+  button { background-color: var(--brand, #6b46c1); }
+}

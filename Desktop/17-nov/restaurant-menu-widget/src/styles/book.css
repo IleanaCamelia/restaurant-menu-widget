@@ -1,0 +1,103 @@
+/* ========== book.css — stil pentru /book-new (rem + hex) ========== */
+
+.book-hero {
+  padding: 4.5rem 0;
+  background: linear-gradient(180deg, #1a1a1a, #0e0e0e);
+  text-align: left;
+}
+.book-hero .lead { color: #8a8a8a; max-width: 42rem; }
+.book-hero .ctas { margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.book-benefits {
+  background: #0f1115;
+  padding: 2.5rem 0;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.b-card {
+  grid-column: span 4;
+  background: #12141b;
+  border: 0.0625rem solid #262a36;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  color: #e6e7eb;
+}
+.b-card h3 { margin: 0 0 0.375rem; font-size: 1.125rem; }
+.b-card p  { margin: 0; color: #b3b6c3; }
+
+.book-pricing {
+  padding: 3.5rem 0 2rem;
+  background: #0b0d12;
+}
+.book-pricing h2 { margin: 0 0 0.375rem; font-size: 1.5rem; color: #ffffff; }
+.book-pricing .sub { margin: 0 0 1.5rem; color: #a3a7b3; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.price-card {
+  grid-column: span 4;
+  background: #0f121a;
+  border: 0.0625rem solid #2a2f3e;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  color: #e6e7eb;
+  position: relative;
+}
+.price-card .tag {
+  position: absolute; top: 0.875rem; right: 0.875rem;
+  background: #b5895a; color: #ffffff;
+  font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 0.5rem;
+}
+.price-card header h3 { margin: 0; font-size: 1.25rem; color: #ffffff; }
+.price-card header .desc { margin: 0.25rem 0 0; color: #a3a7b3; }
+.price-card .price { margin: 0.75rem 0 1rem; font-weight: 800; font-size: 2rem; }
+.price-card .price .currency { opacity: 0.7; margin-right: 0.25rem; }
+.price-card .features { list-style: none; margin: 0 0 1rem; padding: 0; color: #c7cad6; }
+.price-card .features li { padding: 0.25rem 0; }
+.price-card .btn.wide { display: block; width: 100%; text-align: center; }
+
+.price-card.highlighted {
+  background: #121620;
+  border-color: #b5895a;
+  box-shadow: 0 1rem 2.5rem -1.25rem #000000b3; /* 8-digit hex alpha, no rgba */
+}
+
+.book-activate {
+  padding: 3rem 0;
+  background: #0f1115;
+  color: #e6e7eb;
+}
+.book-activate h2 { margin: 0 0 0.5rem; }
+.book-activate .steps { margin: 0; padding-left: 1.25rem; }
+.book-activate pre { background: #0b0d12; color: #e6e7eb; padding: 0.75rem; border-radius: 0.5rem; overflow: auto; }
+.book-activate .hint { color: #b3b6c3; margin-top: 0.75rem; }
+
+.book-faq {
+  padding: 2.5rem 0;
+  background: #0b0d12;
+  color: #e6e7eb;
+}
+.book-faq h2 { margin: 0 0 0.75rem; }
+.book-faq details {
+  background: #10131a; border: 0.0625rem solid #262a36; border-radius: 0.75rem;
+  padding: 0.75rem 1rem; margin-bottom: 0.75rem;
+}
+.book-faq summary { cursor: pointer; font-weight: 600; }
+.book-faq p { color: #c7cad6; margin: 0.5rem 0 0; }
+
+@media (max-width: 64rem){
+  .b-card, .price-card { grid-column: span 6; }
+}
+@media (max-width: 40rem){
+  .grid-3, .pricing-grid { grid-template-columns: repeat(12, 1fr); }
+  .b-card, .price-card { grid-column: span 12; }
+}

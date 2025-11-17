@@ -1,0 +1,35 @@
+{
+  "brand": "MenuFlow",
+  "website": "https://menuflow.ro",
+  "reservation_url": "https://menuflow.ro/book",
+  "email": "contact@menuflow.ro",
+  "phone": "+40 700 000 000",
+  "address": "Str. Exemplu 12, București",
+  "social": {
+    "instagram": "https://instagram.com/menuflow",
+    "facebook": "https://facebook.com/menuflow",
+    "linkedin": "https://www.linkedin.com/company/menuflow"
+  },
+  "contact": {
+    "service": "netlify",
+    "labels": {
+      "title": "Contact MenuFlow",
+      "intro": "Contactează-ne pentru demo-uri, integrări sau proiecte personalizate.",
+      "name": "Nume",
+      "email": "Email",
+      "message": "Mesaj",
+      "submit": "Trimite mesajul"
+    },
+    "placeholders": {
+      "name": "Numele tău complet",
+      "email": "nume@exemplu.com",
+      "message": "Scrie mesajul tău aici"
+    },
+    "messages": {
+      "sending": "Se trimite…",
+      "success": "Mulțumim! Mesajul a fost trimis.",
+      "error": "A apărut o problemă la trimitere.",
+      "invalid": "Completează corect câmpurile."
+    }
+  }
+}

@@ -1,0 +1,277 @@
+/* ===================================================================
+   menu-app.css — widget “Menu” (Shadow DOM)
+   Dimensiuni în rem, culori în #hex. Fără coliziuni cu menu.css.
+   =================================================================== */
+
+/* ===== Tokens (host) ===== */
+:host {
+  all: unset;
+  display: block;
+
+  /* paletă */
+  --bg-page: #0b0b0b;
+  --ink: #f8f7f5;
+  --ink-muted: #cbd5e1;
+
+  --beige: #e6d7be;
+  --beige-ink: #1f2937;
+  --beige-ink-muted: #374151;
+
+  --divider: #bfae94;
+
+  /* space + radius + fonts */
+  --radius-2: 1rem;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+
+  --text-sm: .9rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+
+  /* container control – poate fi suprascris din <menu-app style="..."> */
+  --container-max: var(--mf-maxw, 72rem);
+  --container-pad-x: var(--mf-pad-x, clamp(1rem, 4vw, 2rem));
+
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+}
+
+/* ===== Container intern (alinea̦ cu hero/strip) ===== */
+.mf-menu {
+  max-width: var(--container-max);
+  margin: var(--space-4) auto;
+  padding: 0 var(--container-pad-x);
+}
+
+/* ===== Layout principal (main + optional aside) ===== */
+.mf-layout { 
+  display: grid; 
+  gap: var(--space-4);        /* distanța între coloana principală și aside */
+}
+
+.mf-main {
+  display: grid;
+  gap: var(--space-4);        /* distanța dintre casetele bej */
+  min-width: 0;
+}
+
+/* Sidebar (implicit ascuns) */
+.mf-aside { display: none; }
+
+/* Activează aside doar pe ecrane late și când componenta are atributul [aside] */
+@media (min-width: 80rem) {
+  :host([aside]) .mf-layout {
+    grid-template-columns: 1fr 20rem;  /* conținut | sidebar */
+  }
+  :host([aside]) .mf-aside {
+    display: block;
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+}
+
+/* Card simplu în sidebar (exemplu) */
+.mf-aside .card {
+  background: #1a1a1a;
+  color: #f8f7f5;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.25);
+}
+.mf-aside .card + .card { margin-top: 1rem; }
+.mf-aside .card h3 { margin: 0 0 .5rem 0; font-size: 1rem; }
+
+/* ===== Sub-secțiuni ===== */
+.mf-section {
+  background: var(--beige);
+  color: var(--beige-ink);
+  border-radius: var(--radius-2);
+  box-shadow: 0 .125rem .75rem rgba(0,0,0,.25);
+  padding: 1.25rem 1.25rem;
+}
+
+.mf-section--first { margin-top: var(--space-3); }
+
+.mf-section__head { margin-bottom: .75rem; }
+.mf-section__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0 0 .25rem 0;
+}
+.mf-section__story {
+  font-size: var(--text-sm);
+  color: var(--beige-ink-muted);
+  margin: 0;
+}
+
+/* ===== Lista de preparate: 2 coloane ===== */
+.mf-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 2rem;           /* rând x coloană */
+}
+
+/* mobil: 1 coloană */
+@media (max-width: 48rem) {
+  .mf-items { grid-template-columns: 1fr; }
+}
+
+/* O linie: Nume … Preț */
+.mf-line {
+  display: grid;
+  grid-template-columns: auto 1fr auto;  /* nume | dots | preț */
+  align-items: baseline;
+  column-gap: .5rem;
+}
+
+.mf-line__name {
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+/* leader dots între nume și preț */
+.mf-line__dots {
+  height: 1px;
+  align-self: center;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent .25rem,
+    rgba(31, 41, 55, .45) .25rem,
+    rgba(31, 41, 55, .45) .5rem
+  );
+}
+
+.mf-line__price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* descriere sub linie (opțional) */
+.mf-line__desc {
+  grid-column: 1 / -1;
+  font-size: var(--text-sm);
+  color: var(--beige-ink-muted);
+  margin-top: .15rem;
+}
+
+/* ===== Item cu mărimi (sizes) ===== */
+.mf-line--sizes { display: block; }
+
+.mf-sizes {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: .5rem;
+  row-gap: .35rem;
+  margin-top: .35rem;
+}
+
+.mf-sz__label {
+  font-size: var(--text-sm);
+  color: var(--beige-ink-muted);
+}
+.mf-sz__dots {
+  height: 1px;
+  align-self: center;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent .25rem,
+    rgba(31, 41, 55, .35) .25rem,
+    rgba(31, 41, 55, .35) .5rem
+  );
+}
+.mf-sz__price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ===== Separator opțional între grupuri interne ===== */
+.mf-sep {
+  border-bottom: 1px dashed var(--divider);
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-2);
+}
+
+/* ===========================
+   FOOD GALLERY — Beige skin
+   =========================== */
+
+/* ===== Food gallery (Shadow DOM) ===== */
+.mf-food-landing { margin: 2rem auto; max-width: 90rem; padding: 0 clamp(1rem,4vw,2rem); }
+
+/* toolbar (Back, etc.) */
+.mf-food-toolbar{
+  display:flex; align-items:center; justify-content:flex-start;
+  gap:.75rem; margin:0 0 1rem 0;
+}
+.mf-back{
+  appearance:none; -webkit-tap-highlight-color:transparent;
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.5rem .9rem; border-radius:.6rem;
+  border:1px solid #ffffff26; background:#1a1a1a; color:#f8f7f5;
+  cursor:pointer; font-weight:600;
+  box-shadow:0 .25rem .75rem rgba(0,0,0,.35);
+}
+.mf-back:hover{ transform:translateY(-1px); box-shadow:0 .6rem 1.2rem rgba(0,0,0,.35) }
+.mf-back .arr{ font-size:1.1rem; line-height:1 }
+
+/* grid */
+.mf-food-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 80rem) { .mf-food-grid { grid-template-columns: repeat(4,1fr); } }
+@media (max-width: 62rem) { .mf-food-grid { grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 48rem) { .mf-food-grid { grid-template-columns: repeat(2,1fr); } }
+
+/* tile */
+.mf-food-tile {
+  position: relative;
+  background: #1a1a1a;
+  border-radius: 1rem;
+  padding: .75rem;
+  box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.08);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.mf-food-tile:hover { transform: translateY(-2px); box-shadow: 0 1rem 2rem rgba(0,0,0,.35); }
+
+.mf-food-tile__title {
+  position: absolute; left: .9rem; top: .5rem;
+  font-weight: 700; font-size: 1rem; letter-spacing: .01em;
+}
+
+.mf-food-tile__grid {
+  display: grid; gap: .35rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.75rem;
+  position: relative;
+}
+.mf-food-tile__grid img {
+  width: 100%; aspect-ratio: 1/1; object-fit: cover;
+  border-radius: .5rem; display: block; background: #0f172a; cursor: zoom-in;
+}
+.mf-food-tile__grid img:first-child {
+  grid-column: 1 / -1; grid-row: 1 / span 2; aspect-ratio: 3 / 2;
+}
+
+/* rating badge (steluțe + scor) */
+.mf-rating{
+  position:absolute; right:.5rem; top:.5rem; z-index:2;
+  background:#000000b3; border:1px solid #ffffff26;
+  padding:.2rem .5rem; border-radius:.5rem; display:inline-flex; gap:.35rem; align-items:center;
+  font-weight:700; line-height:1;
+}
+.mf-stars{ letter-spacing:.02em; }
+.mf-stars .on{ color:#ffd700; }
+.mf-stars .off{ opacity:.35; }
+.mf-rating__num{ opacity:.9; font-variant-numeric:tabular-nums; }

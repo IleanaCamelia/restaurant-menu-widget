@@ -1,0 +1,115 @@
+/* ===================================================================
+   top-bar.css — variabile + stil structural pentru <top-bar>
+   - unități: rem
+   - culori: hex (inclusiv alfa #RRGGBBAA)
+   - overlay peste imagine pentru contrast constant
+   =================================================================== */
+
+/* === Bază implicită (dark) ======================================== */
+body top-bar {
+  /* cromatic + font */
+  --tb-bg: var(--brand-pm-dark);
+  --tb-fg: var(--brand-fg-on-dark);
+  --tb-accent: var(--brown-metallic);
+  --tb-border: #3c3c3c;
+
+  --tb-font: var(--brand-font, Inter, system-ui, sans-serif);
+
+  /* layout */
+  --tb-maxw: 80rem;
+  --tb-h: 4.5rem;
+  --tb-gap: 1.5rem;
+  --tb-h-shrink: 3.5rem;
+
+  /* logo */
+  --tb-logo-size: 2.5rem;
+  --tb-logo-radius: 0.5rem;
+  --tb-logo-bg: transparent;
+  --tb-logo-border: #00000014; /* 8% negru */
+
+  /* imagine + overlay (default AM) */
+  --tb-bg-image: url('/images/brand/am-sunrise.png');
+  --tb-bg-overlay: linear-gradient(to bottom, #0000002e, #0000002e); /* ~18% */
+  --tb-bg-size: cover;
+  --tb-bg-pos: center;
+}
+
+/* === Theme Light =================================================== */
+body.theme-light top-bar {
+  --tb-bg: var(--brand-cream);
+  --tb-fg: var(--brand-ink);
+  --tb-border: #eaeaea;
+  --tb-accent: var(--brand);
+  --tb-bg-overlay: linear-gradient(to bottom, #00000008, #00000008); /* ~3% */
+}
+
+
+
+/* === Dayparts (AM / MID / PM) ===================================== */
+
+/* AM (≤ 13:00) */
+body.day-am top-bar {
+  --tb-bg: var(--brown-metallic);
+  --tb-fg: #ffffff;
+  --tb-border: #000000;
+  --tb-accent: var(--brand);
+  --tb-nav-hover: #0000000f;
+  --tb-nav-active: #0000001a;
+  --tb-cta-fg: #ffffff;
+  --tb-bg-image: url('/images/brand/am-sunrise.png');
+  --tb-bg-overlay: linear-gradient(to bottom, #0000001a, #0000001a); /* ~10% */
+}
+
+
+
+/* PM (≥ 18:00) */
+body.day-pm top-bar {
+  --tb-bg: var(--brand-pm-dark);
+  --tb-fg: #ffffff;                 /* text mereu vizibil pe dark */
+  --tb-border: #000000;
+  --tb-accent: var(--brown-metallic);
+  --tb-nav-hover: #ffffff14;
+  --tb-nav-active: #ffffff24;
+  --tb-cta-fg: #1b140f;
+  --tb-bg-image: url('/images/brand/pm-evening.webp');
+  --tb-bg-overlay: linear-gradient(to bottom, #00000099, #00000099); /* ~60% */
+}
+
+/* === Desktop tweak ================================================= */
+@media (min-width: 64rem) { /* ~1024px */
+  body top-bar { --tb-logo-size: 2.5rem; }
+}
+
+/* === Aplicare pe host (<top-bar>) ================================= */
+top-bar {
+  /* strat 1: overlay; strat 2: imagine */
+  background-color: var(--tb-bg);
+  background-image: var(--tb-bg-overlay), var(--tb-bg-image);
+  background-size: cover, var(--tb-bg-size);
+  background-position: center, var(--tb-bg-pos);
+
+  color: var(--tb-fg);
+  border-bottom: 0.0625rem solid var(--tb-border, #3c3c3c);
+  font-family: var(--tb-font);
+}
+
+/* === Navigație (shadow DOM consumă variabilele) =================== */
+top-bar nav a {
+  color: var(--tb-fg);
+  text-decoration: none;
+}
+top-bar nav a:hover { color: var(--tb-accent); }
+
+/* === CTA (butonul din dreapta) ==================================== */
+top-bar .cta {
+  background: var(--tb-accent);
+  color: var(--tb-cta-fg, #ffffff);
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+}
+
+/* === Stări opționale pentru nav (dacă sunt folosite) ============== */
+top-bar nav a[data-state="hover"] { background-color: var(--tb-nav-hover, transparent); }
+top-bar nav a[data-state="active"]{ background-color: var(--tb-nav-active, transparent); }
+
+

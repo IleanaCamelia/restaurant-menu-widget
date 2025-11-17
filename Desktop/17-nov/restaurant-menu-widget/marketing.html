@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MenuFlow — Marketing Services</title>
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
+    <link rel="alternate icon" href="/favicon.ico">
+
+    <meta name="description" content="MenuFlow Marketing: branding, digital menus, and promotion strategies for restaurants." />
+    <link rel="canonical" href="/marketing.html" />
+
+    <!-- Fonts / icons etc. dacă vrei -->
+  </head>
+
+  <body>
+    <!-- === TOP BAR === -->
+      <top-bar
+      style="--tb-maxw: 100vw; --tb-padding-x: clamp(1rem, 4vw, 3rem); --tb-gap: 2rem;"
+      brand="MenuFlow"
+      logo-src="/images/brand/logo.svg"
+      cta-label="Book new"
+      cta-href="book-new.html"
+      links='[
+        {"label":"Home","href":"index.html"},
+        {"label":"Menu","href":"menu.html"},
+        {"label":"Demos","href":"index.html#demos"},
+        {"label":"Contact","href":"contact.html"},
+        {"label":"Marketing","href":"marketing.html"}
+      ]'
+      style="--tb-logo-size:2.5rem; --tb-logo-radius:0.5rem;">
+    </top-bar>
+
+
+    <main class="page-content" aria-labelledby="marketing-title">
+      <!-- Hero intro -->
+      <section class="hero" aria-labelledby="marketing-title">
+        <div class="container">
+          <h1 id="marketing-title">Marketing & Branding pentru Restaurante</h1>
+          <p class="lead">
+            Meniuri digitale, identitate vizuală, campanii social media și strategii de promovare
+            pentru ca restaurantul tău să aibă succes complet online și offline.
+          </p>
+        </div>
+      </section>
+
+      <!-- Serviciile tale -->
+      <section class="features" aria-labelledby="services-title">
+        <div class="container">
+          <h2 id="services-title">Serviciile noastre</h2>
+          <p class="sub">Tot ce ai nevoie într-un singur loc.</p>
+
+          <div class="feature-grid">
+            <article class="feature">
+              <h3>Meniuri Digitale</h3>
+              <p>Widget de meniu personalizabil, cu suport multi-limbă și layouturi multiple.</p>
+            </article>
+            <article class="feature">
+              <h3>Branding</h3>
+              <p>Logo, paletă de culori, tipografie, materiale promoționale și design consistent.</p>
+            </article>
+            <article class="feature">
+              <h3>Marketing Digital</h3>
+              <p>Strategie, SEO, social media, Google Maps și recenzii pentru mai mult trafic.</p>
+            </article>
+            <article class="feature">
+              <h3>Consultanță completă</h3>
+              <p>Îți arătăm cum să crești afacerea cu instrumentele digitale pe care le implementăm.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA final -->
+      <section class="cta" id="contact" aria-labelledby="cta-title">
+        <div class="container">
+          <h3 id="cta-title">Vrei să îți construim pachetul complet?</h3>
+          <p>Contactează-ne pentru o ofertă personalizată.</p>
+          <a class="btn primary" href="/contact.html">Contactează-ne</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <site-footer></site-footer>
+
+    <!-- Vite entry -->
+    <script type="module" src="/src/main.js"></script>
+    <noscript>JavaScript is required for full experience.</noscript>
+  </body>
+</html>

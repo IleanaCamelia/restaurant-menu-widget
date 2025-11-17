@@ -1,0 +1,269 @@
+{
+  "title": { "en": "Restaurant Menu", "ro": "Meniu Restaurant", "es": "Menú del Restaurante" },
+  "currency": "EUR",
+  "i18n": { "default": "en", "supported": ["en", "ro", "es"] },
+
+  "groups": {
+    "drinks":   { "label": { "en": "Drinks",   "ro": "Băuturi",   "es": "Bebidas"   }, "image": "assets/raw/hero/drinks.jpg" },
+    "food":     { "label": { "en": "Food",     "ro": "Mâncare",   "es": "Comida"    }, "image": "assets/raw/hero/food.jpg" },
+    "desserts": { "label": { "en": "Desserts", "ro": "Deserturi", "es": "Postres"   }, "image": "assets/raw/hero/desserts.jpg" }
+  },
+
+  "sections": [
+    {
+      "group": "drinks",
+      "title": { "en": "Coffee", "ro": "Cafea", "es": "Café" },
+      "story": {
+        "en": "Single-origin, locally roasted.",
+        "ro": "Single-origin, prăjită local. Extracții curate.",
+        "es": "De origen único, tostado localmente."
+      },
+      "items": [
+        { "name": { "en": "Café solo",                "ro": "Cafea simplă",                "es": "Café solo" },                                "price": 2.50 },
+        { "name": { "en": "Café solo doble",          "ro": "Dublă cafea simplă",          "es": "Café solo doble" },                          "price": 3.25 },
+        { "name": { "en": "Café americano",           "ro": "Cafea americană",             "es": "Café americano" },                           "price": 2.75 },
+        { "name": { "en": "Café con leche",           "ro": "Cafea cu lapte",              "es": "Café con leche" },                           "price": 2.95 },
+        { "name": { "en": "Cortado",                  "ro": "Cortado",                     "es": "Cortado" },                                  "price": 2.75 },
+        { "name": { "en": "Cappuccino",               "ro": "Cappuccino",                  "es": "Capuchino" },                                "price": 2.95 },
+        { "name": { "en": "Carajillo",                "ro": "Carajillo",                   "es": "Carajillo" },                                "price": 3.25 },
+        { "name": { "en": "Irish / Spanish / French Coffee", "ro": "Cafea Irish / Spaniolă / Franceză", "es": "Café irlandés / español / francés" }, "price": 6.00 },
+        { "name": { "en": "Latte Macchiato",          "ro": "Latte Macchiato",             "es": "Latte Macchiato" },                          "price": 4.50 },
+        { "name": { "en": "Tea",                      "ro": "Ceai",                        "es": "Té" },                                       "price": 2.50 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Soft drinks", "ro": "Răcoritoare", "es": "Refrescos" },
+      "story": { "en": "Classics.", "ro": "Răcoritoare clasice.", "es": "Clásicos." },
+      "items": [
+        { "name": { "en": "Pepsi, Pepsi MAX",                   "ro": "Pepsi, Pepsi MAX",                   "es": "Pepsi, Pepsi MAX" },                        "price": 3.75 },
+        { "name": { "en": "Fanta, Sprite, Lemon, etc.",         "ro": "Fanta, Sprite, Lemon, etc.",         "es": "Fanta, Sprite, Lemon, etc." },              "price": 3.75 },
+        { "name": { "en": "Ice Tea",                            "ro": "Ceai rece",                          "es": "Té helado" },                               "price": 3.75 },
+        { "name": { "en": "Apfelschorle",                       "ro": "Apfelschorle",                       "es": "Apfelschorle" },                            "price": 3.75 },
+        { "name": { "en": "Spezi",                              "ro": "Spezi",                              "es": "Spezi" },                                   "price": 3.75 },
+        { "name": { "en": "Tonic, Ginger Ale",                  "ro": "Tonic, Ginger Ale",                  "es": "Tonic, Ginger Ale" },                       "price": 3.25 },
+        { "name": { "en": "Red Bull",                           "ro": "Red Bull",                           "es": "Red Bull" },                                "price": 4.00 },
+        { "name": { "en": "Mineral Water (con/sin gas)",        "ro": "Apă minerală (cu/fără gaz)",         "es": "Agua mineral (con/sin gas)" },             "price": 2.90 },
+        { "name": { "en": "Milkshake Chocolate/Vanilla/Banana/Strawberry", "ro": "Milkshake Ciocolată/Vanilie/Banană/Căpșuni", "es": "Batido Chocolate/Vainilla/Plátano/Fresa" }, "price": 6.50 },
+        { "name": { "en": "Homemade Lemonade",                  "ro": "Limonadă de casă",                   "es": "Limonada casera" },                         "price": 4.50 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Summer Aperitifs", "ro": "Aperitive de vară", "es": "Aperitivos de verano" },
+      "story": { "en": "Also available alcohol-free.", "ro": "Disponibile și fără alcool.", "es": "También disponibles sin alcohol." },
+      "items": [
+        {
+          "name": { "en": "Sangria", "ro": "Sangria", "es": "Sangría" },
+          "sizes": [
+            { "label": { "en": "glass", "ro": "pahar", "es": "vaso" },  "price": 6.50 },
+            { "label": { "en": "1 liter", "ro": "1 litru", "es": "1 litro" }, "price": 17.50 }
+          ]
+        },
+        {
+          "name": { "en": "White Sangria", "ro": "Sangria albă", "es": "Sangría blanca" },
+          "sizes": [
+            { "label": { "en": "glass", "ro": "pahar", "es": "vaso" },  "price": 7.50 },
+            { "label": { "en": "1 liter", "ro": "1 litru", "es": "1 litro" }, "price": 18.50 }
+          ]
+        },
+        { "name": { "en": "Hugo",                 "ro": "Hugo",                 "es": "Hugo" },                 "price": 9.00 },
+        { "name": { "en": "Aperol Spritz",        "ro": "Aperol Spritz",        "es": "Aperol Spritz" },        "price": 9.00 },
+        { "name": { "en": "Aperol Summer (Aperol, Orange Juice, Sprite)", "ro": "Aperol Summer (Aperol, suc de portocale, Sprite)", "es": "Aperol Summer (Aperol, zumo de naranja, Sprite)" }, "price": 9.00 },
+        { "name": { "en": "Watermelon Spritz",    "ro": "Spritz de pepene roșu", "es": "Spritz de sandía" },     "price": 9.00 },
+        { "name": { "en": "Campari Spritz",       "ro": "Campari Spritz",       "es": "Campari Spritz" },       "price": 9.00 },
+        { "name": { "en": "Limoncello Spritz",    "ro": "Limoncello Spritz",    "es": "Limoncello Spritz" },    "price": 9.00 },
+        { "name": { "en": "Porn Star Spritz",     "ro": "Porn Star Spritz",     "es": "Porn Star Spritz" },     "price": 9.00 },
+        { "name": { "en": "Passion Fruit Aperol", "ro": "Aperol cu fructul pasiunii", "es": "Aperol de maracuyá" }, "price": 9.00 },
+        { "name": { "en": "Mango Aperol",         "ro": "Aperol cu mango",      "es": "Aperol de mango" },      "price": 9.00 },
+        { "name": { "en": "Spicy Aperol",         "ro": "Aperol picant",        "es": "Aperol picante" },       "price": 9.00 },
+        { "name": { "en": "Lillet White/Rosé Fresh", "ro": "Lillet White/Rosé Fresh", "es": "Lillet White/Rosé Fresh" }, "price": 9.00 },
+        { "name": { "en": "Bonavida (Grapefruit and Tonic)", "ro": "Bonavida (grepfrut și tonic)", "es": "Bonavida (pomelo y tónica)" }, "price": 9.00 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Aperitifs", "ro": "Aperitive", "es": "Aperitivos" },
+      "items": [
+        { "name": { "en": "Martini Bianco", "ro": "Martini Bianco", "es": "Martini Bianco" }, "price": 4.50 },
+        { "name": { "en": "Martini Rosso",  "ro": "Martini Rosso",  "es": "Martini Rosso"  }, "price": 4.50 },
+        { "name": { "en": "Campari",        "ro": "Campari",        "es": "Campari"        }, "price": 4.50 },
+        { "name": { "en": "Port",           "ro": "Porto",          "es": "Oporto"         }, "price": 4.50 },
+        { "name": { "en": "Sherry",         "ro": "Sherry",         "es": "Jerez (Sherry)" }, "price": 4.50 },
+        { "name": { "en": "Pernod",         "ro": "Pernod",         "es": "Pernod"         }, "price": 4.50 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Bitters & Digestifs", "ro": "Bittere & Digestive", "es": "Amargos y Digestivos" },
+      "items": [
+        { "name": { "en": "Fernet Branca",                 "ro": "Fernet Branca",                 "es": "Fernet Branca" },                 "price": 5.00 },
+        { "name": { "en": "Jägermeister",                  "ro": "Jägermeister",                  "es": "Jägermeister" },                  "price": 5.00 },
+        { "name": { "en": "Ramazzotti",                    "ro": "Ramazzotti",                    "es": "Ramazzotti" },                    "price": 5.00 },
+        { "name": { "en": "Underberg",                     "ro": "Underberg",                     "es": "Underberg" },                     "price": 5.00 },
+        { "name": { "en": "Averna",                        "ro": "Averna",                        "es": "Averna" },                        "price": 5.00 },
+        { "name": { "en": "Hierbas (sweet/mixed/dry)",     "ro": "Hierbas (dulci/mixt/uscate)",   "es": "Hierbas (dulces/mixtas/secas)" }, "price": 5.00 },
+        { "name": { "en": "Sambuca Molinari",              "ro": "Sambuca Molinari",              "es": "Sambuca Molinari" },              "price": 5.00 },
+        { "name": { "en": "Palo",                          "ro": "Palo",                          "es": "Palo" },                          "price": 5.00 },
+        { "name": { "en": "Obstler Williams-Pear Schnaps","ro": "Obstler Williams–Pere (șnaps)", "es": "Obstler Williams–Pera (schnaps)" }, "price": 5.00 },
+        { "name": { "en": "Kümmerling",                    "ro": "Kümmerling",                    "es": "Kümmerling" },                    "price": 5.00 },
+        { "name": { "en": "Grappa Nonino Silver/Gold",     "ro": "Grappa Nonino Silver/Gold",     "es": "Grappa Nonino Silver/Gold" },     "price": 7.50 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Tequila", "ro": "Tequila", "es": "Tequila" },
+      "items": [
+        { "name": { "en": "José Cuervo Silver/Gold", "ro": "José Cuervo Silver/Gold", "es": "José Cuervo Silver/Gold" }, "price": 5.00 },
+        { "name": { "en": "Tequila Pink",            "ro": "Tequila Pink",            "es": "Tequila Pink"            }, "price": 5.50 },
+        { "name": { "en": "Mezcal",                  "ro": "Mezcal",                  "es": "Mezcal"                  }, "price": 11.50 },
+        { "name": { "en": "Don Julio Añejo",         "ro": "Don Julio Añejo",         "es": "Don Julio Añejo"         }, "price": 12.50 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Spirits & Liqueurs", "ro": "Lichioruri & Spirtoase", "es": "Licores y Espirituosos" },
+      "items": [
+        { "name": { "en": "Baileys",                  "ro": "Baileys",                  "es": "Baileys" },                  "price": 5.00 },
+        { "name": { "en": "Tia Maria",                "ro": "Tia Maria",                "es": "Tia Maria" },                "price": 5.00 },
+        { "name": { "en": "Cointreau",                "ro": "Cointreau",                "es": "Cointreau" },                "price": 5.00 },
+        { "name": { "en": "Grand Marnier",            "ro": "Grand Marnier",            "es": "Grand Marnier" },            "price": 5.00 },
+        { "name": { "en": "Amaretto",                 "ro": "Amaretto",                 "es": "Amaretto" },                 "price": 5.00 },
+        { "name": { "en": "Licor 43",                 "ro": "Licor 43",                 "es": "Licor 43" },                 "price": 5.00 },
+        { "name": { "en": "Malibu",                   "ro": "Malibu",                   "es": "Malibu" },                   "price": 5.00 },
+        { "name": { "en": "Frangelico",               "ro": "Frangelico",               "es": "Frangelico" },               "price": 5.00 },
+        { "name": { "en": "Limoncello",               "ro": "Limoncello",               "es": "Limoncello" },               "price": 5.00 },
+        { "name": { "en": "Giulioncello Lemon Cream", "ro": "Giulioncello Lemon Cream", "es": "Giulioncello Lemon Cream" }, "price": 5.00 },
+        { "name": { "en": "Passoa",                   "ro": "Passoa",                   "es": "Passoa" },                   "price": 5.00 },
+        { "name": { "en": "Kahlúa",                   "ro": "Kahlúa",                   "es": "Kahlúa" },                   "price": 5.00 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Cava, Champagne & Prosecco", "ro": "Cava, Șampanie & Prosecco", "es": "Cava, Champán y Prosecco" },
+      "items": [
+        { "name": { "en": "Freixenet Piccolo",    "ro": "Freixenet Piccolo",    "es": "Freixenet Piccolo" },    "price": 7.50 },
+        { "name": { "en": "Cava Blau de Mar",     "ro": "Cava Blau de Mar",     "es": "Cava Blau de Mar" },     "price": 22.00 },
+        { "name": { "en": "Cava Blau de Mar ICE", "ro": "Cava Blau de Mar ICE", "es": "Cava Blau de Mar ICE" }, "price": 22.00 },
+        { "name": { "en": "Moët & Chandon",       "ro": "Moët & Chandon",       "es": "Moët & Chandon" },       "price": 110.00 },
+        { "name": { "en": "Moët & Chandon Rosé",  "ro": "Moët & Chandon Rosé",  "es": "Moët & Chandon Rosé" },  "price": 120.00 },
+        { "name": { "en": "Moët & Chandon ICE",   "ro": "Moët & Chandon ICE",   "es": "Moët & Chandon ICE" },   "price": 120.00 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Brandy & Cognac", "ro": "Coniac & Brandy", "es": "Brandy y Coñac" },
+      "items": [
+        { "name": { "en": "Veterano",            "ro": "Veterano",            "es": "Veterano" },            "price": 5.00 },
+        { "name": { "en": "Brandy 103",          "ro": "Brandy 103",          "es": "Brandy 103" },          "price": 5.50 },
+        { "name": { "en": "Carlos I",            "ro": "Carlos I",            "es": "Carlos I" },            "price": 6.50 },
+        { "name": { "en": "Rémy Martin V.S.O.P.", "ro": "Rémy Martin V.S.O.P.", "es": "Rémy Martin V.S.O.P." }, "price": 8.50 },
+        { "name": { "en": "Hennessy",            "ro": "Hennessy",            "es": "Hennessy" },            "price": 8.50 },
+        { "name": { "en": "Carlos I Imperial",   "ro": "Carlos I Imperial",   "es": "Carlos I Imperial" },   "price": 9.50 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Whisky", "ro": "Whisky", "es": "Whisky" },
+      "items": [
+        { "name": { "en": "J&B",                        "ro": "J&B",                        "es": "J&B" },                        "price": 5.50 },
+        { "name": { "en": "Johnnie Walker Red Label",   "ro": "Johnnie Walker Red Label",   "es": "Johnnie Walker Red Label" },   "price": 5.75 },
+        { "name": { "en": "Johnnie Walker Black Label", "ro": "Johnnie Walker Black Label", "es": "Johnnie Walker Black Label" }, "price": 8.00 },
+        { "name": { "en": "Jack Daniel’s",              "ro": "Jack Daniel’s",              "es": "Jack Daniel’s" },              "price": 6.75 },
+        { "name": { "en": "Southern Comfort",           "ro": "Southern Comfort",           "es": "Southern Comfort" },           "price": 6.75 },
+        { "name": { "en": "Jameson",                    "ro": "Jameson",                    "es": "Jameson" },                    "price": 6.75 },
+        { "name": { "en": "Woodford Reserve",           "ro": "Woodford Reserve",           "es": "Woodford Reserve" },           "price": 9.00 },
+        { "name": { "en": "Glenmorangie 18 Years",      "ro": "Glenmorangie 18 Ani",        "es": "Glenmorangie 18 Años" },       "price": 13.00 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Rum", "ro": "Rom", "es": "Ron" },
+      "items": [
+        { "name": { "en": "Bacardi",        "ro": "Bacardi",        "es": "Bacardi" },        "price": 5.25 },
+        { "name": { "en": "Barceló",        "ro": "Barceló",        "es": "Barceló" },        "price": 5.75 },
+        { "name": { "en": "Havana Club 3",  "ro": "Havana Club 3",  "es": "Havana Club 3" },  "price": 5.25 },
+        { "name": { "en": "Havana Club 7",  "ro": "Havana Club 7",  "es": "Havana Club 7" },  "price": 6.25 },
+        { "name": { "en": "Captain Morgan", "ro": "Captain Morgan", "es": "Captain Morgan" }, "price": 5.25 },
+        { "name": { "en": "Zacapa XO",      "ro": "Zacapa XO",      "es": "Zacapa XO" },      "price": 13.00 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Vodka", "ro": "Vodcă", "es": "Vodka" },
+      "items": [
+        { "name": { "en": "Smirnoff",   "ro": "Smirnoff",   "es": "Smirnoff" },   "price": 5.25 },
+        { "name": { "en": "Absolut",    "ro": "Absolut",    "es": "Absolut" },    "price": 5.25 },
+        { "name": { "en": "Grey Goose", "ro": "Grey Goose", "es": "Grey Goose" }, "price": 7.75 }
+      ]
+    },
+
+    {
+      "group": "drinks",
+      "title": { "en": "Gin & Tonic", "ro": "Gin & Tonic", "es": "Gin & Tonic" },
+      "story": {
+        "en": "Served with premium tonic and the perfect garnish.",
+        "ro": "Servit cu tonic premium și garnitura potrivită.",
+        "es": "Servido con tónica premium y la guarnición perfecta."
+      },
+      "items": [
+        {
+          "name": { "en": "Gordon’s & Tonic", "ro": "Gordon’s & Tonic", "es": "Gordon’s & Tonic" },
+          "desc": { "en": "Served with lemon", "ro": "Servit cu lămâie", "es": "Servido con limón" },
+          "price": 9.00
+        },
+        {
+          "name": { "en": "Bombay Sapphire & Tonic", "ro": "Bombay Sapphire & Tonic", "es": "Bombay Sapphire & Tonic" },
+          "desc": { "en": "Served with lemon & orange", "ro": "Servit cu lămâie și portocală", "es": "Servido con limón y naranja" },
+          "price": 9.50
+        },
+        {
+          "name": { "en": "Gin Eva (Mallorca) & Tonic", "ro": "Gin Eva (Mallorca) & Tonic", "es": "Gin Eva (Mallorca) & Tonic" },
+          "desc": { "en": "Served with lemon & orange", "ro": "Servit cu lămâie și portocală", "es": "Servido con limón y naranja" },
+          "price": 10.50
+        },
+        {
+          "name": { "en": "Puerto de Indias & Tonic", "ro": "Puerto de Indias & Tonic", "es": "Puerto de Indias & Tonic" },
+          "desc": { "en": "Served with lemon & strawberries", "ro": "Servit cu lămâie și căpșuni", "es": "Servido con limón y fresas" },
+          "price": 13.00
+        },
+        {
+          "name": { "en": "Monkey 47 & Tonic", "ro": "Monkey 47 & Tonic", "es": "Monkey 47 & Tonic" },
+          "desc": { "en": "Served with blueberries", "ro": "Servit cu afine", "es": "Servido con arándanos" },
+          "price": 13.00
+        },
+        {
+          "name": { "en": "Hendrick’s & Tonic", "ro": "Hendrick’s & Tonic", "es": "Hendrick’s & Tonic" },
+          "desc": { "en": "Served with cucumber", "ro": "Servit cu castravete", "es": "Servido con pepino" },
+          "price": 10.00
+        },
+        {
+          "name": { "en": "Tanqueray & Tonic", "ro": "Tanqueray & Tonic", "es": "Tanqueray & Tonic" },
+          "desc": { "en": "Served with basil", "ro": "Servit cu busuioc", "es": "Servido con albahaca" },
+          "price": 9.50
+        },
+        {
+          "name": { "en": "Bareksten Botanical Gin & Tonic", "ro": "Bareksten Botanical Gin & Tonic", "es": "Bareksten Botanical Gin & Tonic" },
+          "desc": { "en": "Served with lime, strawberries & rosemary", "ro": "Servit cu lime, căpșuni și rozmarin", "es": "Servido con lima, fresas y romero" },
+          "price": 13.00
+        },
+        {
+          "name": { "en": "Gin 0.0% & Tonic", "ro": "Gin 0.0% & Tonic", "es": "Gin 0.0% & Tonic" },
+          "desc": { "en": "Non-alcoholic version", "ro": "Variantă fără alcool", "es": "Versión sin alcohol" },
+          "price": 9.50
+        }
+      ]
+    }
+  ]
+}

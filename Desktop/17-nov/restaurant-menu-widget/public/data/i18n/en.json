@@ -1,0 +1,38 @@
+{
+  "langs.flag.en": "English",
+  "langs.flag.es": "Spanish",
+  "langs.flag.ro": "Romanian",
+  "menu.title": "Menu",
+
+  "hero.title": "MenuFlow",
+  "hero.lead": "A fast, embeddable restaurant menu widget with multiple layouts, localization, and brand theming.",
+  "cta.viewMenu": "View Menu",
+  "cta.seeDemos": "See demo layouts",
+  "cta.github": "GitHub",
+
+  "demos.title": "Demo layouts",
+  "demos.sub": "Pick a layout and see your data rendered instantly.",
+
+  "langs.title": "Available in your language",
+  "langs.note": "Switch instantly between English, Spanish and Romanian.",
+  "langs.valueCopy": "MenuFlow is a fast, embeddable restaurant menu widget. Pick a layout, load your items, and instantly get search, categories, and localization in 3 languages.",
+
+  "features.title": "Why MenuFlow",
+
+  "ctaFooter.title": "Want it in your restaurant’s site?",
+  "ctaFooter.body": "We’ll help you integrate the widget, tweak the layout, and connect your data.",
+  "ctaFooter.button": "Contact us",
+
+  
+  "contact.title": "Contact MenuFlow",
+  "contact.intro": "Contact us for widget integration, brand consulting, or custom projects.",
+  "contact.detailsLegend": "Contact details",
+  "contact.nameLabel": "Name",
+  "contact.nameHelp": "Your full name.",
+  "contact.emailLabel": "Email",
+  "contact.messageLabel": "Message",
+  "contact.messageHelp": "Tell us your goal (demo, integration, custom project).",
+  "contact.submit": "Send message"
+}
+
+

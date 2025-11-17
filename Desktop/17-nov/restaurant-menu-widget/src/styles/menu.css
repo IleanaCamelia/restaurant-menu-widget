@@ -1,0 +1,414 @@
+/* ======================================================================
+   styles/menu.css — layout global pentru pagina de meniu (Light DOM)
+   - Container, strip, hero
+   - Secțiune cu background + watermark + panou
+   - Separatoare DOAR între categorii
+   - Densitate compactă pentru rânduri (.dr-row / h3.name)
+   Toate dimensiunile în rem; culori în hexa.
+   ====================================================================== */
+
+/* ---------- Container pagină ---------- */
+.menu-container,
+#restaurant-menu {
+  width: 100%;
+  max-width: 100rem;                 /* ~1600px */
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+top-bar { position: relative; z-index: 10; }
+
+/* ---------- Optional toolbar ---------- */
+.menu-container .menu-toolbar {
+  display: flex; align-items: center; gap: 0.75rem;
+  justify-content: flex-end; margin: 0.75rem 0 1.25rem;
+}
+
+/* ======================================================================
+   CATEGORY STRIP
+   ====================================================================== */
+.menu-container { --cat-strip-bg:#0a0a0a; --cat-ring:#ffffff33; --cat-text:#ffffff; }
+
+.menu-container .category-strip {
+  background: var(--cat-strip-bg);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  align-items: stretch;
+  border-radius: 0;
+}
+
+.menu-container .category-strip .category-card{
+  appearance:none; -webkit-tap-highlight-color:transparent;
+  position:relative; isolation:isolate; display:block; width:100%;
+  min-height:6.5rem; border:0; border-radius:1rem; overflow:hidden;
+  background:#1a1a1a; cursor:pointer; padding:0;
+  transition:transform .16s ease, box-shadow .16s ease; outline:none;
+}
+.menu-container .category-card::before{
+  content:""; position:absolute; inset:0;
+  background:center/cover no-repeat; background-image:var(--card-image, none); z-index:0;
+}
+.menu-container .category-card::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,#00000026 0%,#000000cc 100%); z-index:1;
+}
+.menu-container .category-card .category-card__label{
+  position:absolute; left:0.75rem; bottom:0.75rem; z-index:2;
+  color:var(--cat-text); font-weight:600; font-size:1.125rem; letter-spacing:.02em;
+  text-shadow:0 0.15rem 0.5rem #000000b3; user-select:none;
+}
+.menu-container .category-card:hover{ transform:translateY(-0.1rem); }
+.menu-container .category-card:focus-visible{
+  outline:none; box-shadow:0 0 0 0.2rem #ffffff, 0 0 0 0.35rem #000000;
+}
+.menu-container .category-card[aria-current="true"]{
+  box-shadow:0 0 0 0.15rem var(--cat-ring); transform:translateY(-0.1rem);
+}
+@media (max-width:40rem){ .menu-container .category-strip{ grid-template-columns:1fr; } }
+
+/* ======================================================================
+   HERO
+   ====================================================================== */
+.menu-container .hero{
+  position:relative; min-height:18rem;
+  background:#000000 center/cover no-repeat; background-image:var(--hero-image, none);
+  color:#ffffff; display:flex; align-items:flex-end;
+  padding:1.25rem 1rem; margin:1rem 0; border-radius:1rem;
+  transition:background-image 240ms ease-in-out;
+}
+.menu-container .hero__overlay{
+  position:absolute; inset:0;
+  background:linear-gradient(180deg,#00000000 20%,#00000080 70%,#000000cc 100%);
+  pointer-events:none;
+}
+.menu-container .hero__title{ position:relative; z-index:1; margin:0 0 0.25rem 0; font-size:2rem; line-height:1.2; text-shadow:0 0.15rem 0.5rem #000000b3; }
+.menu-container .hero__text{ position:relative; z-index:1; margin:0; opacity:.95; }
+@media (prefers-reduced-motion:reduce){ .menu-container .hero{ transition:none; } }
+
+/* ======================================================================
+   SECTIUNE LISTĂ — background + watermark + panou
+   ====================================================================== */
+/* === Secțiune: fără imagine, doar vignette discret pe panou === */
+.menu-section-with-bg{
+  position: relative;
+  isolation: isolate;
+  padding: 2rem 0;
+  background: transparent;      /* scoate imaginea */
+  overflow: hidden;
+}
+.menu-section-with-bg::before,
+.menu-section-with-bg::after { content:none; }  /* elimină overlay-urile */
+
+/* Watermark (global) */
+.menu-watermark{
+  position:absolute; inset:50% auto auto 50%;
+  transform:translate(-50%, -50%) scale(1.12);
+  width:min(70vmin, 46.25rem);
+  opacity:.32; mix-blend-mode:screen; z-index:0; pointer-events:none; user-select:none;
+  filter: drop-shadow(0 0 1.875rem #ffc4408c) drop-shadow(0 0 8.75rem #8246c873) brightness(1.07) contrast(1.06);
+}
+@media (max-width:40rem){ .menu-watermark{ transform:translate(-50%,-50%) scale(0.9); opacity:.26; } }
+
+/* ======================================================================
+   PANOU MENIU
+   ====================================================================== */
+/* presupunem un SVG simplu cu umplere albă: /images/brand/logo-mark.svg */
+/* bandă verticală de accent la titlurile de categorie */
+.menu-panel :where(h2, .category-title){
+  position: relative;
+  padding-left: 1rem;
+}
+.menu-panel :where(h2, .category-title)::before{
+  content:"";
+  position:absolute; left:0; top:0.3rem; bottom:0.3rem;
+  width: 0.25rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a58cff, #ffda7a); /* mov → auriu */
+  box-shadow: 0 0 10px rgba(165,140,255,0.3);
+}
+
+/* mic logo fantomă aliniat în colțul fiecărei secțiuni (opțional) */
+.menu-panel :where(h2, .category-title)::after{
+  content:"";
+  position:absolute; right:0.75rem; top:-0.5rem;
+  width: 1.25rem; height: 1.25rem;
+  background: url("/images/brand/logo-mark.svg") center/contain no-repeat;
+  opacity: 0.10;
+  filter: grayscale(1);
+}
+
+
+
+/* scoate watermark-ul central dacă există */
+.menu-panel .menu-watermark { display:none; }
+
+.menu-panel :is(li, article, .card, .row){ border:none !important; background:transparent !important; }
+
+menu-app{ display:block; width:100%; max-width:none; margin:0; }
+
+.menu-panel .menu-watermark{
+  left:50%; top:50%; transform:translate(-50%,-50%) scale(1.06);
+  width:min(var(--menu-content-maxw), 70vmin); z-index:0;
+}
+.menu-panel > *:not(.menu-watermark){ position:relative; z-index:1; }
+
+/* ======================================================================
+   SEPARATOARE: DOAR între categorii
+   ====================================================================== */
+.menu-panel :where(h2, .category-title){
+  position:relative; margin-top:2.25rem; padding-top:1.25rem; font-weight:700; letter-spacing:.01em;
+}
+.menu-panel :where(h2, .category-title):not(:first-of-type)::before{
+  content:""; position:absolute; left:calc(-1 * clamp(1rem, 3vw, 2rem)); right:calc(-1 * clamp(1rem, 3vw, 2rem));
+  top:0; height:0.0625rem;
+  background:linear-gradient(90deg, #ffffff00 0%, #ffffff26 10%, #ffffff26 90%, #ffffff00 100%);
+  pointer-events:none;
+}
+
+/* ======================================================================
+   COMPACTARE RÂNDURI (dr-row / h3.name)
+   ====================================================================== */
+/* rândul produsului */
+.menu-panel .dr-row{
+  padding-top:0.20rem !important;
+  padding-bottom:0.20rem !important;
+  line-height:1.15 !important;
+  display:grid;
+  grid-template-columns: 1fr auto;   /* nume | preț */
+  align-items:baseline;
+}
+
+/* nume produs */
+.menu-panel .dr-row h3.name{
+  margin:0 !important;
+  line-height:1.15 !important;
+  font-size:1rem !important;
+}
+
+/* descriere (dacă există) */
+.menu-panel .dr-row .desc,
+.menu-panel .dr-row .subtitle,
+.menu-panel .dr-row small{
+  display:block;
+  margin:0.10rem 0 0 0 !important;
+  line-height:1.2 !important;
+  opacity:.85 !important;
+  font-size:0.92rem !important;
+}
+
+/* preț (ultima coloană) */
+.menu-panel .dr-row > :last-child{
+  justify-self:end !important;
+  font-variant-numeric: tabular-nums;
+  white-space:nowrap;
+}
+
+/* hover discret (opțional) */
+@media(hover:hover){
+  .menu-panel .dr-row:hover{ background:#ffffff0a; }
+}
+.menu-panel :is(.row, .product-row){ padding-top:.20rem !important; padding-bottom:.20rem !important; line-height:1.15 !important; }
+.menu-panel :is(.row, .product-row) > :last-child{ justify-self:end !important; font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+/* ===== Compactare rânduri în lista de produse (forțat) ===== */
+.menu-panel .menu-content .dr-row,
+.menu-panel .menu-content .row,
+.menu-panel .menu-content .product-row,
+.menu-panel .menu-content li {
+  padding-top: 0.20rem !important;
+  padding-bottom: 0.20rem !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+
+  /* dacă lista e pe grid intern, ne asigurăm de aliniere nume | preț */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+/* Titlul produsului */
+.menu-panel .menu-content .dr-row h3.name,
+.menu-panel .menu-content h3.name {
+  margin: 0 !important;
+  line-height: 1.15 !important;
+  font-size: 1rem !important;
+}
+
+/* Descriere subtitluri */
+.menu-panel .menu-content .dr-row .desc,
+.menu-panel .menu-content .dr-row .subtitle,
+.menu-panel .menu-content .dr-row small {
+  display: block;
+  margin: 0.10rem 0 0 0 !important;
+  line-height: 1.2 !important;
+  opacity: 0.85 !important;
+  font-size: 0.92rem !important;
+}
+
+/* Preț – ultima coloană, aliniat la dreapta, cifre tabulare */
+.menu-panel .menu-content .dr-row > :last-child,
+.menu-panel .menu-content .row > :last-child,
+.menu-panel .menu-content .product-row > :last-child,
+.menu-panel .menu-content li > :last-child {
+  justify-self: end !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* rezervă minim 6ch pentru preț; cifre tabulare deja ai */
+.menu-panel .dr-row > :last-child { min-width: 6ch; text-align: right; }
+
+/* Panou fără background-uri grele: flat, curat */
+.menu-section-with-bg { padding: 0; background: none !important; }
+.menu-section-with-bg::before,
+.menu-section-with-bg::after { content: none !important; }
+
+.menu-panel {
+  --menu-maxw: 90rem;
+  --menu-content-maxw: 62rem;            /* ușor mai lat pentru 2 coloane */
+  width: min(98vw, var(--menu-maxw));
+  margin: 0 auto;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.menu-panel .menu-watermark { display: none !important; }
+
+
+:root{
+  --bg:#0b0b0c; --surface:#121214; --text:#e6e7ea; --muted:#a7aab3;
+  --accent:#c8a24d; --accent-2:#7d6a2b;
+  --radius:1.25rem; --gap-1:.5rem; --gap-2:1rem; --gap-3:1.5rem; --gap-4:2rem; --gap-6:3rem;
+  --shadow:0 6px 28px rgba(0,0,0,.35);
+}
+html{ font-size:16px }
+body{ margin:0; background:var(--bg); color:var(--text); font-family:Inter, system-ui; line-height:1.6 }
+h1,h2,h3{ font-family:"Playfair Display", serif; letter-spacing:.01em }
+
+.cat-nav{
+  position:sticky; top:3.5rem; z-index:20;
+  padding:.5rem; display:flex; gap:.5rem; overflow:auto;
+  background:linear-gradient(180deg, rgba(11,11,12,.92), rgba(11,11,12,.75));
+  backdrop-filter: blur(6px); border-bottom:1px solid rgba(255,255,255,.06);
+}
+.cat-nav .pill{ padding:.6rem 1rem; border-radius:999rem; border:1px solid transparent; background:transparent; color:var(--text) }
+.cat-nav .pill[aria-current="true"]{ border-color:rgba(200,162,77,.45); background:rgba(200,162,77,.10) }
+
+.category{ margin:var(--gap-6) auto; max-width:72rem; padding-inline:1rem }
+.cat-hero{ position:relative; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); isolation:isolate }
+.cat-hero img{ width:100%; height:22rem; object-fit:cover; display:block; filter:saturate(1.05) contrast(1.05) }
+.cat-overlay{ position:absolute; inset:0; background:
+  linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.75)),
+  radial-gradient(60rem 18rem at 80% 10%, rgba(200,162,77,.10), transparent);
+  mix-blend-mode:multiply }
+.cat-header{ position:absolute; inset:auto 0 0 0; padding:var(--gap-4) }
+.cat-header h2{ font-size:2rem; margin:0 0 .25rem 0 }
+.cat-note{ color:var(--muted); margin:0; font-size:.95rem }
+
+.menu-grid{ display:grid; gap:var(--gap-3); margin-top:var(--gap-3); grid-template-columns:1fr }
+@media (min-width:48rem){ .menu-grid{ grid-template-columns:1fr 1fr } }
+.item{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:.75rem;
+  background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+  padding:var(--gap-3); border-radius:calc(var(--radius) - .25rem);
+  border:1px solid rgba(255,255,255,.06); box-shadow:0 1px 0 rgba(255,255,255,.03) inset;
+  transition:.15s ease
+}
+.item:hover{ transform:translateY(-1px); box-shadow:0 10px 28px rgba(0,0,0,.35) }
+.item .title{ font-weight:600; font-size:1.1rem; letter-spacing:.01em }
+.item .badge{
+  margin-left:.5rem; font-size:.75rem; padding:.15rem .5rem; border-radius:999rem;
+  border:1px solid rgba(200,162,77,.45); color:#e9d7a6; background:rgba(200,162,77,.08)
+}
+.item .dots{ height:1px; background:radial-gradient(currentColor 1px, transparent 2px) repeat-x left center/.4rem 1px; opacity:.35 }
+.item .price{ font-variant-numeric:tabular-nums; font-feature-settings:"tnum"; margin-left:auto; white-space:nowrap; font-weight:600 }
+.item .desc{ grid-column:1/-1; color:var(--muted); font-size:.95rem; margin-top:.35rem }
+
+.story {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+.sizes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* deblochează containerul părinte care taie lățimea */
+.menu-section-with-bg .menu-content {
+  max-width: none !important;
+  padding-inline: 0 !important;
+}
+
+/* uneori și .menu-panel limitează */
+.menu-section-with-bg .menu-panel {
+  max-width: none !important;
+}
+
+
+/* ====== FOOD LANDING (galerie) ====== */
+#food-landing { margin: 2rem auto; max-width: 90rem; padding: 0 clamp(1rem,4vw,2rem); }
+
+.food-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 80rem) { .food-grid{ grid-template-columns: repeat(4,1fr); } }
+@media (max-width: 62rem) { .food-grid{ grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 48rem) { .food-grid{ grid-template-columns: repeat(2,1fr); } }
+
+.mf-food-tile {
+  position: relative;
+  background: #1a1a1a;
+  border-radius: 1rem;
+  padding: .75rem;
+  box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.08);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.mf-food-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1rem 2rem rgba(0,0,0,.35);
+}
+
+.mf-food-tile__title {
+  position: absolute;
+  left: .9rem;
+  top: .5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .01em;
+}
+
+.mf-food-tile__grid {
+  display: grid;
+  gap: .35rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.75rem;
+}
+.mf-food-tile__grid img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: .5rem;
+  display: block;
+  background: #0f172a;
+  cursor: zoom-in;
+}
+.mf-food-tile__grid img:first-child {
+  grid-column: 1 / -1;
+  grid-row: 1 / span 2;
+  aspect-ratio: 3 / 2;
+}
+
+.mf-food-tile__grid::before,
+.mf-food-tile__grid::after,
+.menu-watermark { pointer-events: none; }

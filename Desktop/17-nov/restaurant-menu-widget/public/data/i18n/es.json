@@ -1,0 +1,38 @@
+{
+  "langs.flag.en": "Inglés",
+  "langs.flag.es": "Español",
+  "langs.flag.ro": "Rumano",
+  "menu.title": "Menú",
+
+  "hero.title": "MenuFlow",
+  "hero.lead": "Un widget de menú rápido e integrable con múltiples diseños, localización y temas.",
+  "cta.viewMenu": "Ver menú",
+  "cta.seeDemos": "Ver diseños de demo",
+  "cta.github": "GitHub",
+
+  "demos.title": "Diseños de demostración",
+  "demos.sub": "Elige un diseño y ve tus datos al instante.",
+
+  "langs.title": "Disponible en tu idioma",
+  "langs.note": "Cambia al instante entre inglés, español y rumano.",
+  "langs.valueCopy": "MenuFlow es un widget de menú para restaurantes, rápido y fácil de integrar. Elige un diseño, carga tus productos y obtén al instante búsqueda, categorías y localización en 3 idiomas.",
+
+  "features.title": "Por qué MenuFlow",
+
+  "ctaFooter.title": "¿Lo quieres en la web de tu restaurante?",
+  "ctaFooter.body": "Te ayudamos a integrarlo, ajustar el diseño y conectar tus datos.",
+  "ctaFooter.button": "Contáctanos",
+
+ 
+  "contact.title": "Contacto MenuFlow",
+  "contact.intro": "Contáctanos para integrar el widget, consultoría de marca o proyectos personalizados.",
+  "contact.detailsLegend": "Detalles de contacto",
+  "contact.nameLabel": "Nombre",
+  "contact.nameHelp": "Tu nombre completo.",
+  "contact.emailLabel": "Correo electrónico",
+  "contact.messageLabel": "Mensaje",
+  "contact.messageHelp": "Cuéntanos tu objetivo (demo, integración, proyecto personalizado).",
+  "contact.submit": "Enviar mensaje"
+}
+
+

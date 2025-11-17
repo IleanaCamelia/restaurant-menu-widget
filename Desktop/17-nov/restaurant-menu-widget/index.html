@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MenuFlow — Homepage</title>
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
+    <link rel="alternate icon" href="/favicon.ico">
+
+
+
+    <!-- SEO -->
+    <meta name="description" content="MenuFlow: a fast, embeddable restaurant menu widget with multiple layouts, localization, and theming." />
+    <link rel="canonical" href="https://menuflow.ro/" />
+
+    <meta name="theme-color" content="#111827" />
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MenuFlow — Homepage">
+    <meta property="og:description" content="Fast, embeddable restaurant menu widget with multiple layouts, localization, theming.">
+    <meta property="og:url" content="https://menuflow.ro/">
+    <meta property="og:image" content="https://menuflow.ro/images/brand/hero-restaurant-1280.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MenuFlow — Homepage">
+    <meta name="twitter:description" content="Fast, embeddable restaurant menu widget with multiple layouts, localization, theming.">
+    <meta name="twitter:image" content="https://menuflow.ro/images/brand/hero-restaurant-1280.jpg">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "MenuFlow",
+      "url": "https://menuflow.ro/"
+    }
+    </script>
+
+
+      <link rel="alternate" href="https://menuflow.ro/?lang=en" hreflang="en">
+      <link rel="alternate" href="https://menuflow.ro/?lang=es" hreflang="es">
+      <link rel="alternate" href="https://menuflow.ro/?lang=ro" hreflang="ro">
+      <link rel="alternate" href="https://menuflow.ro/" hreflang="x-default">
+
+
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Preload the LCP hero image -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/brand/hero-restaurant-1280.avif"
+      imagesrcset="/images/brand/hero-restaurant-640.avif 640w, /images/brand/hero-restaurant-960.avif 960w, /images/brand/hero-restaurant-1280.avif 1280w, /images/brand/hero-restaurant-1600.avif 1600w"
+      imagesizes="(max-width: 900px) 100vw, 50vw"
+    />
+  </head>
+
+  <body>
+    <!-- Top navigation (custom element) -->
+   <top-bar
+      style="--tb-maxw: 100vw; --tb-padding-x: clamp(1rem, 4vw, 3rem); --tb-gap: 2rem;"
+      brand="MenuFlow"
+      logo-src="/images/brand/logo.svg"
+      cta-label="Book new"
+      cta-href="book-new.html"
+      links='[
+        {"label":"Home","href":"index.html"},
+        {"label":"Menu","href":"menu.html"},
+        {"label":"Demos","href":"index.html#demos"},
+        {"label":"Contact","href":"contact.html"},
+        {"label":"Marketing","href":"marketing.html"}
+      ]'
+      style="--tb-logo-size:2.5rem; --tb-logo-radius:0.5rem;">
+    </top-bar>
+
+
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="badgebar" aria-label="tech badges">
+            <span class="badge">Quick setup ⚡</span>
+            <span class="badge">Branded look 🎨</span>
+            <span class="badge">Secure & reliable 🔒</span>
+          </div>
+          <h1 id="hero-title" data-i18n="hero.title">MenuFlow</h1>
+          <p class="lead" data-i18n="hero.lead">
+            A fast, embeddable restaurant menu widget with multiple layouts, localization, and brand theming.
+          </p>
+          <div class="ctas">
+            <a class="btn primary" href="/menu" data-i18n="cta.viewMenu">View Menu</a>
+            <a class="btn ghost" href="#demos" data-i18n="cta.seeDemos">See demo layouts</a>
+            <a class="btn ghost" href="https://github.com/IleanaCamelia" target="_blank" rel="noreferrer noopener" data-i18n="cta.github">GitHub</a>
+          </div>
+        </div>
+
+        <!-- HERO illustration -->
+        <figure class="hero-illustration">
+          <picture>
+            <source type="image/avif"
+                    srcset="/images/brand/hero-restaurant-640.avif 640w,
+                            /images/brand/hero-restaurant-960.avif 960w,
+                            /images/brand/hero-restaurant-1280.avif 1280w,
+                            /images/brand/hero-restaurant-1600.avif 1600w"
+                    sizes="(max-width: 900px) 100vw, 50vw">
+            <source type="image/webp"
+                    srcset="/images/brand/hero-restaurant-640.webp 640w,
+                            /images/brand/hero-restaurant-960.webp 960w,
+                            /images/brand/hero-restaurant-1280.webp 1280w,
+                            /images/brand/hero-restaurant-1600.webp 1600w"
+                    sizes="(max-width: 900px) 100vw, 50vw">
+            <img src="/images/brand/hero-restaurant-960.jpg"
+                 alt="Restaurant scene showcasing MenuFlow on a tablet"
+                 width="960" height="640" decoding="async" fetchpriority="high">
+          </picture>
+        </figure>
+      </section>
+
+     <!-- DEMO LAYOUTS -->
+    <section id="demos" class="demo-section" aria-labelledby="demos-title">
+      <div class="container">
+        <h2 id="demos-title" data-i18n="demos.title">Demo layouts</h2>
+        <p class="sub" data-i18n="demos.sub">Pick a layout and see your data rendered instantly.</p>
+
+        <ul class="demo-grid">
+          <!-- Card: Classic -->
+          <li class="card">
+            <a class="card-link"
+              href="https://ileanacamelia.github.io/food-gallery/"
+              target="_blank" rel="noopener noreferrer"
+              data-layout="Grid"
+              aria-label="Open Classic Grid demo (opens in a new tab)">
+              <figure class="thumb-wrap">
+                <picture>
+                  <source type="image/avif" srcset="/images/demos/classic-640.avif 640w, /images/demos/classic-960.avif 960w, /images/demos/classic-1280.avif 1280w">
+                  <source type="image/webp" srcset="/images/demos/classic-640.webp 640w, /images/demos/classic-960.webp 960w, /images/demos/classic-1280.webp 1280w">
+                  <img class="thumb" src="/images/demos/classic-640.jpg" alt="Classic grid layout with product cards" loading="lazy" decoding="async" width="640" height="400">
+                </picture>
+                <figcaption class="tag">Grid</figcaption>
+              </figure>
+              <div class="body">
+                <span class="label">Classic Grid</span>
+                <div class="actions"><span class="btn">Preview</span></div>
+              </div>
+            </a>
+          </li>
+
+          <!-- Card: Minimal -->
+          <li class="card">
+            <a class="card-link"
+              href="https://ileanacamelia.github.io/shake-and-stir-awards/"
+              target="_blank" rel="noopener noreferrer"
+              data-layout="Cards"
+              aria-label="Open Minimal Cards demo (opens in a new tab)">
+              <figure class="thumb-wrap">
+                <picture>
+                  <source type="image/avif" srcset="/images/demos/minimal-640.avif 640w, /images/demos/minimal-960.avif 960w, /images/demos/minimal-1280.avif 1280w">
+                  <source type="image/webp" srcset="/images/demos/minimal-640.webp 640w, /images/demos/minimal-960.webp 960w, /images/demos/minimal-1280.webp 1280w">
+                  <img class="thumb" src="/images/demos/minimal-640.jpg" alt="Minimal layout with large cards" loading="lazy" decoding="async" width="640" height="400">
+                </picture>
+                <figcaption class="tag">Cards</figcaption>
+              </figure>
+              <div class="body">
+                <span class="label">Minimal Cards</span>
+                <div class="actions"><span class="btn">Preview</span></div>
+              </div>
+            </a>
+          </li>
+
+          <!-- Card: Bistro -->
+          <li class="card">
+            <a class="card-link"
+              href="https://ileanacamelia.github.io/food-gallery/"
+              target="_blank" rel="noopener noreferrer"
+              data-layout="Bistro"
+              aria-label="Open Dark Bistro demo (opens in a new tab)">
+              <figure class="thumb-wrap">
+                <picture>
+                  <source type="image/avif" srcset="/images/demos/bistro-640.avif 640w, /images/demos/bistro-960.avif 960w, /images/demos/bistro-1280.avif 1280w">
+                  <source type="image/webp" srcset="/images/demos/bistro-640.webp 640w, /images/demos/bistro-960.webp 960w, /images/demos/bistro-1280.webp 1280w">
+                  <img class="thumb" src="/images/demos/bistro-640.jpg" alt="Dark bistro layout with gold accents" loading="lazy" decoding="async" width="640" height="400">
+                </picture>
+                <figcaption class="tag">Bistro</figcaption>
+              </figure>
+              <div class="body">
+                <span class="label">Dark Bistro</span>
+                <div class="actions"><span class="btn">Preview</span></div>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+     <!-- LANGUAGE STRIP -->
+    <section class="lang-switch" aria-labelledby="langs-title">
+      <div class="container">
+        <h2 id="langs-title" data-i18n="langs.title">Available in your language</h2>
+        <p data-i18n="langs.note">Switch instantly between English, Spanish and Romanian.</p>
+
+        <div class="flags">
+          <a href="?lang=en" data-lang="en" aria-label="English">🇬🇧</a>
+          <a href="?lang=es" data-lang="es" aria-label="Español">🇪🇸</a>
+          <a href="?lang=ro" data-lang="ro" aria-label="Română">🇷🇴</a>
+        </div>
+
+        <p class="value-copy" data-i18n="langs.valueCopy">
+          MenuFlow este un widget de meniu pentru restaurante, rapid și ușor de integrat.
+          Alegi un layout, îți încarci produsele și ai imediat căutare, categorii și localizare în 3 limbi.
+        </p>
+      </div>
+    </section>
+
+
+
+      <!-- FEATURES -->
+      <section class="features" aria-labelledby="features-title">
+        <div class="container">
+          <h2 id="features-title" data-i18n="features.title">Why MenuFlow</h2>
+        <p class="sub">Ship a production-ready menu widget in minutes, not weeks.</p>
+
+        <div class="feature-grid videos" id="feature-demos">
+          <article class="feature video-card" data-link="/videos/IMG_7122.mp4">
+            <div class="video-wrap">
+              <video class="bg" muted playsinline preload="metadata" poster="/videos/posters/IMG_7122.jpg">
+                <source src="/videos/IMG_7122.webm" type="video/webm">
+                <source src="/videos/IMG_7122.mp4"  type="video/mp4">
+              </video>
+              <div class="blur" aria-hidden="true"></div>
+            </div>
+            <div class="overlay">
+              <h3>Fast & lightweight</h3>
+              <p>Optimizations, lazy data & instant navigation.</p>
+              <button class="cta-arrow" type="button">
+                <span>Watch video</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5l8 7-8 7V5z"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="feature video-card" data-link="/videos/IMG_7125.mp4">
+            <div class="video-wrap">
+              <video class="bg" muted playsinline preload="metadata" poster="/videos/posters/IMG_7125.jpg">
+                <source src="/videos/IMG_7125.webm" type="video/webm">
+                <source src="/videos/IMG_7125.mp4"  type="video/mp4">
+              </video>
+              <div class="blur" aria-hidden="true"></div>
+            </div>
+            <div class="overlay">
+              <h3>Embeddable anywhere</h3>
+              <p>Drop into any site with a single script tag or use it as a Vite module.</p>
+              <button class="cta-arrow" type="button">
+                <span>Watch video</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5l8 7-8 7V5z"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="feature video-card" data-link="/videos/IMG_7150.mp4">
+            <div class="video-wrap">
+              <video class="bg" muted playsinline preload="metadata" poster="/videos/posters/IMG_7150.jpg">
+                <source src="/videos/IMG_7150.webm" type="video/webm">
+                <source src="/videos/IMG_7150.mp4"  type="video/mp4">
+              </video>
+              <div class="blur" aria-hidden="true"></div>
+            </div>
+            <div class="overlay">
+              <h3>Customizable</h3>
+              <p>Brand backgrounds, typography, and per-layout controls out of the box.</p>
+              <button class="cta-arrow" type="button">
+                <span>Watch video</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5l8 7-8 7V5z"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="feature video-card" data-link="/videos/IMG_7122.mp4">
+            <div class="video-wrap">
+              <video class="bg" muted playsinline preload="metadata" poster="/videos/posters/IMG_7122.jpg">
+                <source src="/videos/IMG_7122.webm" type="video/webm">
+                <source src="/videos/IMG_7122.mp4"  type="video/mp4">
+              </video>
+              <div class="blur" aria-hidden="true"></div>
+            </div>
+            <div class="overlay">
+              <h3>Multilingual</h3>
+              <p>Switch languages and currencies on the fly, backed by clean JSON data.</p>
+              <button class="cta-arrow" type="button">
+                <span>Watch video</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5l8 7-8 7V5z"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+        </div>
+      </section>
+
+      <!-- CTA (single, valid) -->
+      <section class="cta" id="get-in-touch" aria-labelledby="cta-title">
+        <div class="container">
+          <h3 id="cta-title" data-i18n="ctaFooter.title">Want it in your restaurant’s site?</h3>
+          <p data-i18n="ctaFooter.body">We’ll help you integrate the widget, tweak the layout, and connect your data.</p>
+          <a class="btn primary" href="mailto:owner@example.com" data-i18n="ctaFooter.button">Contact us</a>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+
+    <!-- Vite entry -->
+    <script type="module" src="/src/main.js"></script>
+
+    <noscript>JavaScript is required to experience MenuFlow fully. Please enable it in your browser.</noscript>
+  </body>
+</html>

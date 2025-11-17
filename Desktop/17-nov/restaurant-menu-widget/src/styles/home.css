@@ -1,0 +1,295 @@
+/* ====== Homepage layout tokens ====== */
+:root { --maxw: 75rem; } /* 1200px */
+
+/* ====== Container generic ====== */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.25rem; 
+}
+
+/* ====== HERO ====== */
+.hero {
+  position: relative;
+  padding: 4.5rem 0; 
+  background: linear-gradient(180deg, #1a1a1a, #0e0e0e);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1.5rem; 
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0000008c,       
+    #00000040 35%,   
+    #00000000 60%    
+  );
+}
+.hero h1 {
+  font-size: clamp(1.75rem, 5vw, 3.5rem); /* 28–56px */
+  line-height: 1.05;
+  margin: 0 0 0.75rem; /* 12px */
+  letter-spacing: -0.015em;
+}
+.hero p.lead {
+  font-size: clamp(1rem, 2.5vw, 1.25rem); /* 16–20px */
+  color: #5b5b5b;
+  margin: 0 0 1.5rem; /* 24px */
+}
+.hero .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; } /* 12px */
+
+.hero .illustration {
+  background: url('/images/brand/hero-restaurant.png') center/cover no-repeat;
+  border-radius: 1rem;          /* 16px */
+  aspect-ratio: 4 / 3;
+  min-height: 17.5rem;          /* 280px */
+  box-shadow: 0 1.25rem 3.75rem -1.875rem #00000099; /* 0 20px 60px -30px, .6 */
+  max-height: 28.75rem;         /* 460px */
+}
+
+
+@media (max-width: 40rem) { /* 640px */
+  .hero {
+    padding: 3rem 0;
+    grid-template-columns: 1fr; /* ar trebui să devină o coloană */
+  }
+  .hero .illustration {
+    order: -1;
+    min-height: 13.75rem;
+    margin-bottom: 0.875rem;
+  }
+}
+
+/* ====== Buttons ====== */
+.btn {
+  appearance: none;
+  border: 0;
+  padding: 0.75rem 1rem;   
+  border-radius: 0.75rem;  
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn.primary { background: var(--brand, #2b1246); color: #ffffff; }
+.btn.primary:hover { background: var(--brand-600, #1c0d30); transform: translateY(-0.0625rem); } /* -1px */
+.btn.ghost { background: #f3f3f3; }
+
+/* ====== Badges ====== */
+.badgebar { display: flex; gap: 0.625rem; align-items: center; margin: 1.125rem 0 0; color:#777777; font-size: 0.8125rem; } 
+.badge { padding: 0.375rem 0.625rem; border-radius: 999px; background: #f4f4f4; } 
+
+/* ====== DEMO LAYOUTS (numai în #demos) ====== */
+
+#demos .container {
+  max-width: 90rem; /* 1440px */
+}
+
+#demos .demo-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4rem;           
+  margin-top: 1.75rem;    
+}
+#demos .card {
+  grid-column: span 4;
+  border-radius: 1rem;    
+  overflow: hidden;
+  border: 0.0625rem solid #ffffff14; 
+  background: #111111;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+#demos .card:hover { transform: translateY(-0.1875rem); box-shadow: 0 1.125rem 2.5rem -1.375rem #000000b3; } 
+#demos .card a { display: block; color: inherit; text-decoration: none; cursor: pointer; }
+
+/* containerul thumbnail-ului */
+/* DEMOS — thumbnail cu colțuri rotunjite + spațiu mic în jur,
+   imaginea UMPLĂ containerul indiferent dacă e în <picture> sau nu */
+
+/* container */
+#demos .thumb-wrap{
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 1rem;
+  overflow: hidden;
+  padding: 2rem 0.75rem;   /* spațiu sus/jos + stânga/dreapta */
+  background: transparent;   
+  display: grid;             
+  place-items: center;
+}
+
+
+#demos .thumb-wrap > picture,
+#demos .thumb-wrap > img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 0.75rem;     
+  overflow: hidden;
+}
+
+
+#demos .thumb-wrap img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          
+  display: block;
+  border-radius: inherit;
+}
+
+
+
+
+#demos .tag{
+  position: absolute; left: 0.625rem; top: 0.625rem; 
+  padding: 0.375rem 0.625rem; 
+  font-size: 0.75rem;         
+  border-radius: 999px;
+  background: #00000099;      
+  color: #ffffff;
+  backdrop-filter: blur(0.375rem); 
+}
+
+#demos .card .body {
+  padding: 0.875rem 1rem; /* 14px 16px */
+  display: flex; align-items: center; justify-content: space-between;
+}
+#demos .card .label { font-weight: 600; }
+#demos .card .lang  { font-size: 0.75rem; color: #aaaaaa; } /* 12px */
+
+@media (max-width: 64rem){  /* 1024px */
+  #demos .card{ grid-column: span 6; }
+}
+@media (max-width: 40rem){  /* 640px */
+  #demos .card{ grid-column: span 12; }
+}
+
+/* ====== FLags ====== */
+.flags {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-size: 4rem; /* mărimea steagurilor */
+}
+
+.flags a {
+  text-decoration: none;
+  line-height: 1;
+  transition: transform .15s ease;
+}
+
+.flags a:hover {
+  transform: scale(1.1);
+}
+
+
+/* ====== FEATURES ====== */
+.features { padding: 3.5rem 0 1.5rem; } /* 56px 0 24px */
+.features h2 { font-size: clamp(1.375rem, 3.2vw, 2.125rem); margin: 0 0 0.625rem; } /* 22–34px, 10px */
+.features p.sub { color:#666666; margin: 0 0 1.5rem; } /* 24px */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem; /* 16px */
+}
+.features .feature {
+  grid-column: span 3;
+  background:#ffffff;
+  border: 0.0625rem solid #00000014; /* 1px, ~.08 */
+  border-radius: 1rem;    /* 16px */
+  padding: 1.125rem;      /* 18px */
+}
+.features .feature h3 { margin: 0.5rem 0 0.375rem; font-size: 1.125rem; } /* 8px/6px/18px */
+.features .feature p  { color:#666666; font-size: 0.875rem; } /* 14px */
+
+/* ====== CTA ====== */
+.cta {
+  padding: 3.5rem 0; /* 56px 0 */
+  border-top: 0.0625rem solid #0000000f; /* ~.06 */
+  text-align: center;
+}
+.cta h3 { font-size: clamp(1.25rem, 2.8vw, 1.75rem); margin: 0 0 0.625rem; } /* 20–28px, 10px */
+.cta p  { color:#666666; margin: 0 0 1rem; } /* 16px */
+
+/* ====== Footer ====== */
+footer.site-footer {
+  padding: 1.625rem 0; /* 26px */
+  color: #777777;
+  font-size: 0.875rem; /* 14px */
+  border-top: 0.0625rem solid #0000000f; /* ~.06 */
+}
+footer .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;  /* 12px */
+  flex-wrap: wrap;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 40rem) { /* 640px */
+  .hero { padding: 3rem 0; grid-template-columns: 1fr; } /* 48px */
+  .hero .illustration { order: -1; min-height: 13.75rem; margin-bottom: 0.875rem; } /* 220px, 14px */
+}
+
+/* === Language switch section (bej cald din Hero) === */
+.lang-switch {
+  background-color: #e6d3b7; /* bej cald extras din masa Hero */
+  padding: 2rem 0; /* spațiu sus/jos */
+  text-align: center;
+
+  /* spațiu față de secțiunile vecine */
+  margin-block: 9rem;
+  padding-block: 3rem;
+}
+
+.lang-switch h2 {
+  color: #1b140f; /* text închis pentru contrast */
+  margin-bottom: 0.5rem;
+}
+
+.lang-switch p {
+  color: #3a2f28; /* ton cald mai închis */
+  margin-bottom: 1.5rem;
+}
+
+.lang-switch .flags {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lang-switch .flags a {
+  font-size: 4rem; /* steagurile mai mari */
+  margin: 0 0.5rem;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.lang-switch .flags a:hover {
+  transform: scale(1.1);
+}
+
+/* nou: paragraf de vânzare sub steaguri */
+.lang-switch .value-copy {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2a241f;
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card .card-link { display:block; color:inherit; text-decoration:none; height:100%; }
+.card .card-link:focus-visible {
+  outline:0;
+  box-shadow:0 0 0 0.1875rem rgba(120,162,255,.35);
+  border-radius:1rem;
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MenuFlow — Book new</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Buy MenuFlow: the fast, embeddable restaurant menu widget with multiple layouts, localization, and brand theming." />
+    <link rel="canonical" href="/book-new" />
+    <meta name="theme-color" content="#0e0e0e" />
+
+    <!-- Icons (opțional, deja în /public) -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+
+  <body class="theme-vibrant day-pm">
+    <!-- Top bar: butonul rămâne “Book new” aici -->
+    <top-bar
+      brand="MenuFlow"
+      bg-am="/images/brand/am-sunrise.png"
+      bg-pm="/images/brand/pm-evening.webp"
+      cta-label="Book new"
+      cta-href="/book-new"
+      links='[
+        {"label":"Menu","href":"/menu.html"},
+        {"label":"Demos","href":"/#demos"},
+        {"label":"Contact","href":"/contact.html"},
+        {"label":"Marketing","href":"/marketing.html"}
+      ]'
+      style="--tb-logo-size:2.5rem;">
+    </top-bar>
+
+    <main>
+      <!-- HERO -->
+      <section class="book-hero">
+        <div class="container">
+          <h1>Get MenuFlow</h1>
+          <p class="lead">A production-ready, embeddable menu widget. Buy once, configure in minutes, launch fast.</p>
+          <div class="ctas">
+            <a class="btn primary" href="#pricing">Choose plan</a>
+            <a class="btn ghost" href="/#demos">See demo layouts</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFITS -->
+      <section class="book-benefits">
+        <div class="container grid-3">
+          <article class="b-card">
+            <h3>Fast setup</h3>
+            <p>Drop it in any site. No framework lock-in. Pure web components.</p>
+          </article>
+          <article class="b-card">
+            <h3>Multilingual</h3>
+            <p>Switch languages & currencies instantly with clean JSON data.</p>
+          </article>
+          <article class="b-card">
+            <h3>Brandable</h3>
+            <p>Layouts, colors, and backgrounds that match your identity.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing" class="book-pricing" aria-labelledby="pricing-title">
+        <div class="container">
+          <h2 id="pricing-title">Simple pricing</h2>
+          <p class="sub">One-time license. You own your site. No monthly lock-in.</p>
+
+          <div class="pricing-grid">
+            <!-- Starter -->
+            <article class="price-card">
+              <header>
+                <h3>Starter</h3>
+                <p class="desc">Single venue</p>
+              </header>
+              <div class="price"><span class="currency">€</span>129</div>
+              <ul class="features">
+                <li>1 website / 1 domain</li>
+                <li>All demo layouts</li>
+                <li>Localization (EN/ES/RO)</li>
+                <li>Basic theming</li>
+              </ul>
+              <a class="btn primary wide" href="https://your-checkout.example.com/menuflow-starter" target="_blank" rel="noopener">Buy Starter</a>
+            </article>
+
+            <!-- Pro -->
+            <article class="price-card highlighted">
+              <div class="tag">Most popular</div>
+              <header>
+                <h3>Pro</h3>
+                <p class="desc">Multi-venue + priority</p>
+              </header>
+              <div class="price"><span class="currency">€</span>249</div>
+              <ul class="features">
+                <li>3 websites / domains</li>
+                <li>All demo layouts + tweaks</li>
+                <li>Localization (EN/ES/RO)</li>
+                <li>Priority email support</li>
+              </ul>
+              <a class="btn primary wide" href="https://your-checkout.example.com/menuflow-pro" target="_blank" rel="noopener">Buy Pro</a>
+            </article>
+
+            <!-- Agency -->
+            <article class="price-card">
+              <header>
+                <h3>Agency</h3>
+                <p class="desc">For client projects</p>
+              </header>
+              <div class="price"><span class="currency">€</span>499</div>
+              <ul class="features">
+                <li>Unlimited client sites</li>
+                <li>White-label</li>
+                <li>Localization + currencies</li>
+                <li>Priority support</li>
+              </ul>
+              <a class="btn primary wide" href="https://your-checkout.example.com/menuflow-agency" target="_blank" rel="noopener">Buy Agency</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS / ACTIVATION -->
+      <section class="book-activate" aria-labelledby="activate-title">
+        <div class="container">
+          <h2 id="activate-title">Activate after purchase</h2>
+          <ol class="steps">
+            <li>Upload the file <code>public/data/site.json</code> to your hosting.</li>
+            <li>Set it to:
+              <pre><code>{
+                "mode": "client",
+                "reserveUrl": "https://your-booking-url.com",
+                "reserveLabel": "Reserve"
+              }</code></pre>
+            </li>
+            <li>Refresh. The top-bar button switches from <em>Book new</em> to <em>Reserve</em>.</li>
+          </ol>
+          <p class="hint">No rebuild needed. Change the URL anytime.</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="book-faq" aria-labelledby="faq-title">
+        <div class="container">
+          <h2 id="faq-title">FAQ</h2>
+          <details>
+            <summary>Does it work on WordPress, Wix, or custom sites?</summary>
+            <p>Yes. It’s a standalone web component. Embed via a script tag or serve the built files.</p>
+          </details>
+          <details>
+            <summary>Can I customize colors and fonts?</summary>
+            <p>Yes. Edit the CSS variables or the brand stylesheet. No build required for simple tweaks.</p>
+          </details>
+          <details>
+            <summary>What if I need more languages?</summary>
+            <p>Add translations to your JSON data file and link them in your config.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- CTA FOOTER -->
+      <section class="cta" id="contact">
+        <div class="container">
+          <h3>Questions before buying?</h3>
+          <p>Email us and we’ll get back fast.</p>
+          <a class="btn primary" href="mailto:owner@example.com?subject=MenuFlow%20—%20Pre-sales">Email support</a>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+
+    <!-- Vite entry -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

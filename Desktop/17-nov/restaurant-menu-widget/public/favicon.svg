@@ -1,0 +1,18 @@
+<!-- /public/favicon.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- contur opțional pentru vizibilitate pe fundal închis; poți șterge rect-ul dacă nu-l vrei -->
+  <rect x="0.5" y="0.5" width="255" height="255" rx="28" ry="28"
+        fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>
+
+  <!-- logo-ul tău, mărit și centrat în canvas -->
+  <g transform="translate(128 128) scale(1.24) translate(-128 -128)">
+    <!-- forma galbenă -->
+    <path d="M76 128c0-46 36-84 80-84 10 0 18 2 22 3 0 0-14 8-14 28s14 28 14 28c-4 1-12 3-22 3-30 0-54 24-54 54s24 54 54 54c10 0 18-2 22-3 0 0-14-8-14-28s14-28 14-28c-4-1-12-3-22-3-44 0-80-38-80-84z"
+          fill="#FFD34E"/>
+    <!-- forma mov, oglindită -->
+    <g transform="scale(-1,1) translate(-256,0)">
+      <path d="M76 128c0-46 36-84 80-84 10 0 18 2 22 3 0 0-14 8-14 28s14 28 14 28c-4 1-12 3-22 3-30 0-54 24-54 54s24 54 54 54c10 0 18-2 22-3 0 0-14-8-14-28s14-28 14-28c-4-1-12-3-22-3-44 0-80-38-80-84z"
+            fill="#6F2DBD"/>
+    </g>
+  </g>
+</svg>

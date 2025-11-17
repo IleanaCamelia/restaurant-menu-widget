@@ -1,0 +1,73 @@
+{
+  "i18n": { "default": "en", "supported": ["en", "ro", "es"] },
+  "tiles": [
+    {
+      "slug": "starters",
+      "title": { "en": "Starters", "ro": "Aperitive", "es": "Entrantes" },
+      "images": [
+        "assets/food-gallery/food1.webp",
+        "assets/food-gallery/food2.webp",
+        "assets/food-gallery/food3.webp",
+        "/assets/food-gallery/food4.webp"
+      ]
+    },
+    {
+      "slug": "salads_pokes",
+      "title": { "en": "Salads & Pokes", "ro": "Salate & Poke", "es": "Ensaladas & Pokes" },
+      "images": [
+        "assets/food-gallery/food11.webp",
+        "assets/food-gallery/food12.webp",
+        "assets/food-gallery/food13.webp",
+        "assets/food-gallery/food14.webp"
+      ]
+    },
+    {
+      "slug": "tacos",
+      "title": { "en": "Tacos", "ro": "Tacos", "es": "Tacos" },
+      "images": [
+        "assets/food-gallery/food16.webp",
+        "assets/food-gallery/food17.webp",
+        "assets/food-gallery/food18.webp",
+        "assets/food-gallery/food19.webp"
+      ]
+    },
+    {
+      "slug": "smash_burgers",
+      "title": { "en": "Smash Burgers", "ro": "Burgeri", "es": "Smash Burgers" },
+      "images": [
+        "assets/food-gallery/food24.webp",
+        "assets/food-gallery/food25.webp",
+        "assets/food-gallery/food26.webp",
+        "assets/food-gallery/food27.webp"
+      ]
+    },
+    {
+      "slug": "fish",
+      "title": { "en": "Fish & Seafood", "ro": "Pește și fructe de mare", "es": "Pescados" },
+      "images": [
+        "assets/food-gallery/food31.webp",
+        "assets/food-gallery/food32.webp",
+        "assets/food-gallery/food33.webp",
+        "assets/food-gallery/food34.webp"
+      ]
+    },
+    {
+      "slug": "meats",
+      "title": { "en": "Meats", "ro": "Carne", "es": "Carnes" },
+      "images": [
+        "assets/food-gallery/food36.webp",
+        "assets/food-gallery/food37.webp",
+        "assets/food-gallery/food38.webp",
+        "assets/food-gallery/food39.webp"
+      ]
+    },
+    {
+      "slug": "kids_menu",
+      "title": { "en": "Kids Menu", "ro": "Meniu copii", "es": "Menú Niños" },
+      "images": [
+        "assets/food-gallery/food43.webp",
+        "assets/food-gallery/food44.webp"
+      ]
+    }
+  ]
+}
